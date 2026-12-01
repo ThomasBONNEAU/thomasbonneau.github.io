@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TdiEll5/A7ofuNR0oY/9txTXdjfPatj9N1KEhV4RWWM=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-+ZyaUgpIkb5gTQVVz1jKuCjodzIVhBxovkYoA27JLLU=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-TdiEll5/A7ofuNR0oY/9txTXdjfPatj9N1KEhV4RWWM=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-2LGWw7qVj+P1OwhFyQfteQDM1T/OhKbUWmLpnIIAuFg=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Grapillon — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Identité visuelle · Packaging — Grapillon est une marque de vin née de la vision d’une vinificatrice au parcours singulier, entre approche scientifique et…">
@@ -9689,7 +9689,7 @@ vec3 aura(vec2 px, float k, vec3 teinteImage) {
    son heure (la brume), elle monte, se trouble et s'éclaircit — une vapeur
    d'encre, jamais un fondu d'un bloc. */
 uniform sampler2D uTexte;
-uniform vec4 uBande;        // haut, bas (px CSS) ; z : 1 = les lettres sont prêtes
+uniform vec4 uBande;        // haut, bas (px CSS) ; z : 1 = les lettres sont prêtes ; w : leur avancée
 uniform vec3 uEncreTexte;
 float ecrit(vec2 q, float lod) {
   float v = (q.y - uBande.x) / (uBande.y - uBande.x);
@@ -9728,7 +9728,7 @@ void main() {
 #ifdef LETTRES
   if (uBande.z > 0.5) {
     encre  = uEncre;                                        // la phrase s'évapore, elle ne s'efface plus d'un bloc
-    heroVu = mix(vec3(1.0), uEncreTexte, lettres(px, clamp((p - 0.27) / 0.33, 0.0, 1.0)));
+    heroVu = mix(vec3(1.0), uEncreTexte, lettres(px, clamp((uBande.w - 0.27) / 0.33, 0.0, 1.0)));   // w : l'avancée des lettres
   }
 #endif
 
@@ -10091,7 +10091,18 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
      même entre toutes les lettres d'une ligne, les espaces comprises — un
      interlettrage —, depuis le milieu de la ligne. */
   const ECART = 0.24;                    // l'écart final, en part du corps
-  let L = null, lettresEnJeu = false, ecartPose = -1;
+  let L = null, lettresEnJeu = false, ecartPose = -1, dejaDessine = false;
+  /* (01/12) LE RATTRAPAGE. Défiler pendant que la phrase s'écrit : c'est celle de la page
+     qu'on voit, à sa place. Quand l'effet la reprend (le relais), les lettres partent de
+     là et rejoignent leur écart et leur vapeur en RATTRAPE s, en douceur — jamais un saut */
+  let tRattrape = -1;
+  const RATTRAPE = 0.9;
+  function avanceeLettres(p, now) {
+    if (tRattrape < 0) return p;
+    const u = Math.max(0, ((now || performance.now() / 1000) - tRattrape) / RATTRAPE);
+    if (u >= 1) { tRattrape = -1; return p; }
+    return p * u * u * u * (u * (u * 6 - 15) + 10);
+  }
   function preparerLettres() {
     if (!progLettres) return;
     const vw = innerWidth, vh = hauteurCouche();
@@ -10568,15 +10579,22 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
          en haut de page, là où les deux dessins sont identiques */
       /* (26/11) au doigt, le canvas n'est pas affiché en haut de page (pas d'aura) :
          sa première image peut venir plus loin ; rien n'était dessiné avant, aucune bascule */
-      if (!L) lettresEnJeu = false; else if (p < 0.004 || (!active && p < 0.2)) lettresEnJeu = true;
+      /* (01/12) « ça reste figé » : les lettres n'entraient en jeu QU'EN HAUT de page, et
+         n'étaient prêtes que ~4 s après l'intro. Défiler plus tôt, ou recharger à mi-hauteur
+         (le navigateur rend la position), figeait la phrase pour tout le passage. Elles
+         entrent aussi à la toute première image (rien n'a encore été vu) et au-delà de 0,62,
+         où les deux dessins sont le même blanc (la phrase est partie) */
+      const premiere = !dejaDessine; dejaDessine = true;
+      if (!L) lettresEnJeu = false; else if (premiere || p < 0.004 || p >= 0.62 || (!active && p < 0.2)) lettresEnJeu = true;
       if (lettresEnJeu) {
-        dessinerLettres(p);
+        const pl = avanceeLettres(p, now);
+        dessinerLettres(pl);
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.useProgram(prog);
         gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, L.bande);
         gl.uniform3fv(uEncreTexte, L.encre);
-        gl.uniform4f(uBande, L.y0, L.y1, 1, 0);
+        gl.uniform4f(uBande, L.y0, L.y1, 1, pl);
       } else gl.uniform4f(uBande, 0, 1, 0, 0);
     }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, heroTex);
@@ -10613,7 +10631,7 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
     const vivant = geste(now, dt, p);
 
     if ((p > 0.0005 || vivant) && p < 1) {
-      const moving = chasing || vivant || Math.abs(p - lastP) > 0.00002 || smoothedVelocity > 0.02;
+      const moving = chasing || vivant || Math.abs(p - lastP) > 0.00002 || smoothedVelocity > 0.02 || tRattrape >= 0;
       if (moving || !active) {
         draw(p, now);
         /* c'est la position RÉELLE qui décide du fondu, pas la progression
@@ -10648,7 +10666,7 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
 
   function kick() { if (!raf && installed) raf = requestAnimationFrame(frame); }
   /* lecture seule, pour les essais : où en est la transition */
-  window.__refractionEtat = () => ({ p: +smoothProgress.toFixed(4), cible: +targetProgress.toFixed(4), actif: active, raf: !!raf, champ: champSale, depot: +(performance.now() / 1000 - dernierDepot).toFixed(2), tEvt: +tEvt.toFixed(2), presence: +presence.toFixed(3), presenceCible, heroPret, enPresence, encre });
+  window.__refractionEtat = () => ({ p: +smoothProgress.toFixed(4), cible: +targetProgress.toFixed(4), actif: active, raf: !!raf, champ: champSale, depot: +(performance.now() / 1000 - dernierDepot).toFixed(2), tEvt: +tEvt.toFixed(2), presence: +presence.toFixed(3), presenceCible, heroPret, enPresence, encre, lettres: lettresEnJeu, planche: !!L });
 
   /* ── INSTALLATION ──────────────────────────────────────────────────────── */
   /* les textures sont inutilisables (file://) → on rend la main au DOM :
@@ -10717,6 +10735,9 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
 
   function finishInstall() {
     gl.clear(gl.COLOR_BUFFER_BIT);
+    /* (01/12) les lettres dès l'installation, avant la première image (et avant que
+       l'intro ne s'efface) : on peut défiler tout de suite, elles s'écartent */
+    if (progLettres && !L) preparerLettres();
     syncProgress();             // chargement en plein milieu : aucune inertie à rattraper
     draw(smoothProgress, 0);    // le back-buffer contient toujours une image valide
     kick();                     // état correct immédiat, même si on charge en plein milieu
@@ -10832,7 +10853,7 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
     if (!installed) return;
     buildHeroTexture();
     /* (25/11) les lettres, une fois l'accueil posé et la page au calme */
-    const calme = window.requestIdleCallback || (f => setTimeout(f, 200));
+    const calme = window.requestIdleCallback ? (f => requestIdleCallback(f, { timeout: 300 })) : (f => setTimeout(f, 200));
     if (progLettres) calme(() => { if (installed && !perdu) { preparerLettres(); lastP = -1; kick(); } });
     if (!enPresence) { encre = 1; lastP = -1; kick(); return; }
     /* (04/11) LA TEINTE S'EFFACE EN FONDU. Le passage du mode « produit » au mode
@@ -10843,6 +10864,7 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
       if (!enPresence) return;
       enPresence = false;
       clearTimeout(fonduTeinte);
+      if (smoothProgress > 0.004) tRattrape = performance.now() / 1000;   // (01/12) déjà descendu : les lettres rattrapent
       encre = 1; presence = 0; prx = pry = null; dernierDepot = -10;
       if (champSale) viderChamp();
       if (active) draw(smoothProgress, performance.now() / 1000);
