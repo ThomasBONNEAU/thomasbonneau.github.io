@@ -4,14 +4,14 @@
 <script>if (!location.hash) try { history.replaceState(null, '', location.pathname + location.search + '#projet-affiches'); } catch (e) { location.hash = 'projet-affiches'; }</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" href="web/sillage-portrait3-w800.jpg" imagesrcset="web/sillage-portrait3-w800.jpg 800w, web/sillage-portrait3-w1170.jpg 1170w, web/sillage-portrait3-w1600.jpg 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-aspect-ratio: 3/4)" href="web/sillage-portrait4-w800.jpg" imagesrcset="web/sillage-portrait4-w800.jpg 800w, web/sillage-portrait4-w1170.jpg 1170w, web/sillage-portrait4-w1250.jpg 1250w" imagesizes="100vw" fetchpriority="high">
 <link rel="preload" as="image" media="not all and (max-aspect-ratio: 3/4)" href="web/PRESENTATION_SILLAGE_1-original.jpg" fetchpriority="high">
 <link rel="preload" href="/web/polices/ppwriter-normal-3c4a10972a.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/lumasans-normal-b9200404a0.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ie6JcHNXtrBkVNPJNyFwl8EV/WUq1zKa0LRRMYkn7ik=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-xm4qtVwS3+IT3Y1mxiD0A4jlDIwDGtigYegaBRaRhss=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ie6JcHNXtrBkVNPJNyFwl8EV/WUq1zKa0LRRMYkn7ik=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-J++e0pExpT+wF3VrV6UZxjbCLcDRgORBg5q6xfBF69w=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Affiches — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Affiches · Composition — Affiche réalisée pour une exposition fictive en hommage à Jean Widmer, réinterprétant son travail dans un langage contemporain.…">
@@ -837,9 +837,6 @@ body.light {
 /* essai du 05/11, à la souris seulement : la phrase en italique, un rien plus
    espacée. L'italique de la Castillon s'arrête au Thin (100). */
 @media (hover: hover) and (pointer: fine) { .hero-phrase { font-style: italic; font-weight: 100; letter-spacing: 0.018em; max-width: none; } }
-/* (02/12, ESSAI « pour voir », puis « encore plus grand ») au bureau, la phrase ~55 % plus grande :
-   avant clamp(2.6rem, 6.5vw, 6.1rem) */
-@media (hover: hover) and (pointer: fine) and (min-width: 901px) { .hero-phrase { font-size: clamp(2.6rem, 10.1vw, 11rem); } }
 .hero-phrase__ligne { display: block; }
 .hero-phrase__ligne > span { display: block; }
 .hero-phrase .mot { display: inline-block; transform-origin: 50% 62%; }
@@ -1132,11 +1129,11 @@ img.img-posee { transition: filter 900ms cubic-bezier(0.16, 1, 0.3, 1); }
    le fichier. La réfraction de l'accueil lit le même cadrage. */
 @media (max-aspect-ratio: 3/4) {
   .proj-photo--carte { object-position: 44% 50%; }
-  /* SILLAGE en hauteur (02/12, web/sillage-portrait3-…, « mal incorporé ») : SA
-     photo, sans zoom ni retouche — le livre ET tout son socle, le sol éclairé de
-     chaque côté (1760 px de large autour du socle), le noir pur du studio
-     prolongé au-dessus. Calée en bas : quel que soit l'écran, seul le noir
-     du haut varie. (Avant : un gros plan qui coupait le socle en bloc blanc.) */
+  /* SILLAGE en hauteur (02/12, web/sillage-portrait4-…) : SA photo d'origine, sans
+     retouche — le livre de près (1250 px de large autour de lui, ≈ 73 % de
+     l'écran ; « rezoome, trop de vide » après un essai à 1760 px), le noir pur
+     du studio prolongé au-dessus. Calée en bas : quel que soit l'écran, seul le
+     noir du haut varie. */
   .photo-cadree .proj-photo--bas { object-position: 50% 100%; }
 }
 
@@ -2938,7 +2935,8 @@ body.zone-foot .about-story {
 }
 
 /* (04/11, sa demande) au bureau : en Castillon, pas en capitales */
-@media (min-width: 901px) {
+/* (02/12, sa demande) au téléphone aussi : Castillon italique, comme au bureau */
+@media (min-width: 0px) {
   /* (04/11) plus grand, en italique, un peu plus espacé ; le numéro finit au ras du filet */
   .repere { font-family: 'Castillon', Georgia, serif; font-weight: 300; font-style: italic; font-size: clamp(15px, 1.15vw, 18px); letter-spacing: 0.045em; text-transform: none; }
   .repere__num { font-variant-numeric: normal; margin-right: -0.045em; }
@@ -3508,6 +3506,18 @@ body.zone-foot .about-story {
   body.index-ouvert #siteNav .cadre-trait-apropos { opacity: 0 !important; visibility: hidden !important; }
 
 }
+/* (02/12, sa demande) AU TÉLÉPHONE, LE PORTRAIT SE FIGE au milieu de la fenêtre,
+   reste un instant seul, puis « Qui je suis » monte et passe dessus — comme les
+   dossiers entre eux. (La mise en page passe d'une grille à un bloc : dans une
+   grille, un élément collant ne colle que dans sa propre rangée.) */
+@media (max-width: 900px) {
+  .about-layout { display: block; }
+  .about-left {
+    position: sticky; z-index: 0;
+    top: max(var(--bande-haut), calc(var(--bande-haut) + (var(--fenetre) - (100vw - 2 * var(--ab-x)) * 4 / 3) / 2));
+  }
+  .about-right { position: relative; z-index: 1; margin-top: 24svh; }
+}
 /* (02/12) AU TÉLÉPHONE, LA PHOTO GLISSE DANS SA CASE, comme au bureau, mais par
    le navigateur lui-même (chronologie de défilement) : collée au doigt, aucun
    script. Là où ce n'est pas connu, la photo reste fixe, comme avant. */
@@ -3784,21 +3794,24 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
     text-align: center;
   }
   .proj-panel.mise-centre .proj-panel-head { display: flex; flex-direction: column-reverse; align-items: center; }
-  .proj-panel.mise-centre .proj-panel-title { font-size: clamp(30px, 8.6vw, 44px); }
+  /* (02/12, 2e passage) une hiérarchie : le nom et sa mention un cran plus grands,
+     le texte plus serré, les mots-clés plus petits et plus rapprochés */
+  .proj-panel.mise-centre .proj-panel-title { font-size: clamp(34px, 10.2vw, 50px); }
   .proj-panel.mise-centre .proj-panel-year {
-    margin: 0 0 0.25rem;
+    margin: 0 0 0.3rem;
     font-family: 'Castillon', Georgia, serif; font-style: italic; font-weight: 200;
-    font-size: 15px; letter-spacing: 0.04em; color: #000;
+    font-size: 17px; letter-spacing: 0.04em; color: #000;
   }
-  .proj-panel.mise-centre .proj-panel-meta { width: 100%; justify-items: center; row-gap: clamp(3.2rem, 7vh, 4.6rem); }
+  .proj-panel.mise-centre .proj-panel-desc { line-height: 1.36; }
+  .proj-panel.mise-centre .proj-panel-meta { width: 100%; justify-items: center; row-gap: clamp(2.4rem, 5.2vh, 3.4rem); }
   .proj-panel.mise-centre .proj-panel-texte { columns: 1; width: 100%; max-width: 34rem; }
   .proj-panel.mise-centre .proj-panel-suite { width: 100%; }
-  .proj-panel.mise-centre .proj-panel-tags { justify-content: center; gap: 0.7rem 1.7rem; }
+  .proj-panel.mise-centre .proj-panel-tags { justify-content: center; gap: 0.4rem 1.05rem; max-width: 19rem; }
   .proj-panel.mise-centre .proj-panel-tags li,
   .proj-panel.mise-centre .proj-panel-tags li:last-child {
     margin-right: 0;
     font-family: 'Castillon', Georgia, serif; font-style: normal; font-weight: 300;
-    font-size: 11.5px; letter-spacing: 0.12em; word-spacing: 0.14em; text-transform: uppercase; color: #000;
+    font-size: 10.2px; letter-spacing: 0.1em; word-spacing: 0.12em; text-transform: uppercase; color: #000;
   }
 }
 
@@ -4053,7 +4066,7 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
 <section class="projects" id="projets">
   <div class="projects-stack">
     <div class="stack-card" data-bg="#D5E2EC" data-fg="#213A52" data-num="04" data-title="Sillage" data-lum="00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000308000000000000000000000000000000000000000000000000000000000321232302000000000000000000000000000000000000000000000000000222403732270300000000000000000000000000000000000000000000000014535250464129020000000000000000000000000000000000000000000008526261595754523302000000000000000000000000000000000000000000006373706967656461340200000000000000000000000000000000000000000000718178757270696735020000000000000000000000000000000000000000000078888681767372693502000000000000000000000000000000000000000000008394918578747471370100000000000000000000000000000000000000000000859592867976757137010000000000000000000000010101010101010101010185969589817672714002010101010101010101010103040304030303030404058797948881757370410403040404040403030404030808080808080808080910879592867974737143080808080808080808080808141313131313141314151686928983777574714513131314141413131313131420202020202020202021248589825348535451311719192020202020202019202727272727272727282931767364724550505240252728272727272727272727363636363636363636363874766971736661605232323335363636363636363649494949494949494910215782929698451212121212123549494949494949496666666666666666660712376481929738020202010101436666666666666666" data-cat="Design éditorial · Mémoire" data-desc="*Sillage, entre image et automobile* est un mémoire réalisé pour ma dernière année de master en direction artistique, né de ma passion pour l’automobile et de l’envie d’interroger l’évolution de son image. À travers différentes époques, il explore la manière dont le design graphique accompagne les transformations de l’automobile et les enjeux auxquels elle se confronte aujourd’hui : environnement, représentations, place des femmes et responsabilité des marques face à l’avenir. L’objet éditorial prolonge cette réflexion en empruntant directement au langage automobile : une couverture gris métallisé pensée comme une carrosserie, un titre débossé à la manière d’un emblème, et une typographie variable qui évolue de l’empattement vers le sans-serif, en écho à la simplification progressive des identités automobiles. Une trace traverse enfin les trois grandes périodes du mémoire et s’efface peu à peu, jusqu’à disparaître dans la dernière partie. Comme un sillage qui raconte ce que l’automobile laisse derrière elle, tout en questionnant ce qu’il reste encore à écrire." data-tags="Design éditorial, Mémoire, Mise en page, Direction artistique" data-imgs="web/PRESENTATION_SILLAGE.webp,v:z106:web/zfdsqdf.webp,z106:web/mockup mémoire.webp,p:web/automotive-clay-modeling-studio-tool.webp,stop6.7:Composition 1.mp4,nat:web/sillage-couverture-2.webp,v:web/81615901-3d1f-4473-8d54-ac4e5065790b.webp,web/Couverture 3 carré.webp,v:loop:entier:ABCArizona-News-MysteryTeapotQuantity-02.mp4,web/Silllage_.webp,sillon:web/sillage-page1.webp|web/sillage-page2.webp|web/sillage-page3.webp,nat:web/Plan de travail 1_2.webp,v:web/Mocup123.webp,web/qfdqefd_f_d.webp,nat:web/sillage-plan-de-travail-1.webp,feuillet:web/sillage-planche-14.webp|web/sillage-planche-04.webp|web/sillage-planche-08.webp|web/sillage-planche-13.webp|web/sillage-planche-16.webp|web/sillage-planche-17.webp|web/sillage-planche-22.webp|web/sillage-planche-24.webp|web/sillage-planche-25.webp|web/sillage-planche-26.webp|web/sillage-planche-33.webp|web/sillage-planche-35.webp|web/sillage-planche-36.webp|web/sillage-planche-38.webp|lien:Voir le mémoire intégral>memoire-sillage-thomas-bonneau.pdf,web/qcdw.webp">
-      <div class="proj-image"><picture class="photo-cadree"><source media="(max-aspect-ratio: 3/4)" srcset="web/sillage-portrait3-w800.jpg 800w, web/sillage-portrait3-w1170.jpg 1170w, web/sillage-portrait3-w1600.jpg 1600w" sizes="100vw"><img src="web/PRESENTATION_SILLAGE_1-original.jpg" data-mesure="web/PRESENTATION_SILLAGE_1-w960.webp" alt="Sillage — projet de Thomas Bonneau, designer graphique" class="proj-photo proj-photo--bas" decoding="async" fetchpriority="high"></picture></div>
+      <div class="proj-image"><picture class="photo-cadree"><source media="(max-aspect-ratio: 3/4)" srcset="web/sillage-portrait4-w800.jpg 800w, web/sillage-portrait4-w1170.jpg 1170w, web/sillage-portrait4-w1250.jpg 1250w" sizes="100vw"><img src="web/PRESENTATION_SILLAGE_1-original.jpg" data-mesure="web/PRESENTATION_SILLAGE_1-w960.webp" alt="Sillage — projet de Thomas Bonneau, designer graphique" class="proj-photo proj-photo--bas" decoding="async" fetchpriority="high"></picture></div>
       <div class="proj-info">
         <div>
           <p class="proj-num">04</p>
@@ -7579,6 +7592,9 @@ function ixArmer() {
    taille et le cadrage de la photo. Ceux de devant partent les premiers et
    dégagent la vue ; le premier projet se pose le dernier. */
 const IB_ANGLE = 64 * Math.PI / 180, IB_P = 1500, IB_CASCADE = 0.34, IB_DUREE = 1500;
+/* (02/12) au téléphone, des dossiers deux fois plus petits : la perspective (et l'escalier
+   en profondeur) se rapporte à leur hauteur, pour la MÊME inclinaison qu'au bureau */
+let ibP = IB_P, ibZ = 50, ibA = IB_ANGLE;
 const ibCourbe = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const ibTemps = { T: 0, raf: 0, prec: 0, vitesse: 1, arme: false, attente: 0 };
 let ibH = 0;
@@ -7587,6 +7603,9 @@ function ibGeometrie() {
   const W = ibImages.offsetWidth, H = ibCartes[0].b.offsetHeight;
   if (!W || !H) return;
   ibH = H;
+  if (indexBureau.matches) { ibP = IB_P; ibZ = 50; ibA = IB_ANGLE; }
+  else { ibP = Math.round(H * 2.4); ibZ = 50 * H / 552; ibA = 68 * Math.PI / 180; }
+  ibImages.style.perspective = ibP + 'px';
   const bas = ibCartes[0].b.offsetTop + H, centre = ibImages.offsetLeft + W / 2;
   ibCartes.forEach(c => {
     const x = c.cas, p0 = ixProgres(x, 0);
@@ -7609,14 +7628,14 @@ function ibGeometrie() {
   });
 }
 function ibDessiner(T) {
-  const n = ibCartes.length, H = ibH, A = IB_ANGLE;
+  const n = ibCartes.length, H = ibH, A = ibA;
   ibCartes.forEach((c, i) => {
     if (c.tx === undefined) return;
     const retard = (n - 1 - i) / (n - 1) * IB_CASCADE;
     const e = ibCourbe(Math.max(0, Math.min(1, (T - retard) / (1 - retard))));
     /* la vue de loin : tous couchés, en escalier régulier, la pile centrée */
-    const u = i - (n - 1) / 2, T0 = u * H * 0.12 - H * 0.2, z0 = u * 50;
-    const y0 = T0 * (IB_P - z0 + H * Math.sin(A)) / IB_P - H / 2 + H * Math.cos(A);
+    const u = i - (n - 1) / 2, T0 = u * H * 0.12 - H * 0.2, z0 = u * ibZ;
+    const y0 = T0 * (ibP - z0 + H * Math.sin(A)) / ibP - H / 2 + H * Math.cos(A);
     const y = y0 + (c.ty - y0) * e, z = z0 * (1 - e), rx = (A * 180 / Math.PI) * (1 - e);
     const sx = 1 + (c.sx - 1) * e, sy = 1 + (c.sy - 1) * e, E = c.B + (c.R - c.B) * e;
     c.b.style.transform = 'translate3d(' + (c.tx * e).toFixed(2) + 'px,' + y.toFixed(2) + 'px,' + z.toFixed(2) + 'px) rotateX(' + rx.toFixed(3) + 'deg) scale(' + sx.toFixed(5) + ',' + sy.toFixed(5) + ')';
