@@ -837,6 +837,9 @@ body.light {
 /* essai du 05/11, à la souris seulement : la phrase en italique, un rien plus
    espacée. L'italique de la Castillon s'arrête au Thin (100). */
 @media (hover: hover) and (pointer: fine) { .hero-phrase { font-style: italic; font-weight: 100; letter-spacing: 0.018em; max-width: none; } }
+/* (02/12, ESSAI « pour voir », sa demande) au bureau, la phrase 25 % plus grande :
+   avant clamp(2.6rem, 6.5vw, 6.1rem) */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) { .hero-phrase { font-size: clamp(2.6rem, 8.1vw, 7.6rem); } }
 .hero-phrase__ligne { display: block; }
 .hero-phrase__ligne > span { display: block; }
 .hero-phrase .mot { display: inline-block; transform-origin: 50% 62%; }
