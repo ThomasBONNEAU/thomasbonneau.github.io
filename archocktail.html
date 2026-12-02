@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wZ/edsMTGPIaAwhJZCI3eSmB8A+6sHDo03ThzzNmRp8=' 'sha256-IrWVLJviBbuESWA3ECAyAZJMGWXGczcpBBv9tiHtomE=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-sN7ak0V9a/Rubn0B5Ok/xLdoIO2zoUdELubnFrjMTCY=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wZ/edsMTGPIaAwhJZCI3eSmB8A+6sHDo03ThzzNmRp8=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-sN7ak0V9a/Rubn0B5Ok/xLdoIO2zoUdELubnFrjMTCY=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Arch’ocktail — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Direction artistique · Identité visuelle — Archocktail est une marque angevine née de l’association de deux frères et de deux personnalités…">
@@ -899,11 +899,11 @@ body.light {
    près le fondu Oklab d'avant (le passage par le brun compris). Le trajet
    part du crème : il tient pendant que TB commence à grandir.
    Retour : portfolio-sauvegardes/index-avant-beige-long.html */
-.intro__brun, .intro__creme { position: absolute; inset: 0; opacity: 0; will-change: opacity; animation: 950ms linear 1300ms forwards; }
+.intro__brun, .intro__creme { position: absolute; inset: 0; opacity: 0; will-change: opacity; animation: 950ms linear 800ms forwards; }
 .intro__brun { background: rgb(110, 70, 30); animation-name: intro-brun; }
 .intro__creme { background: rgb(252, 250, 235); animation-name: intro-creme; }
 .intro__signe.intro__signe--ocre { position: absolute; left: 0; top: 0; color: #c16700; opacity: 0; will-change: transform, opacity;
-  animation: intro-monte 760ms cubic-bezier(0.16, 1, 0.3, 1) 90ms forwards, intro-ocre 950ms linear 1300ms forwards; }
+  animation: intro-monte 760ms cubic-bezier(0.16, 1, 0.3, 1) 90ms forwards, intro-ocre 950ms linear 800ms forwards; }
 .intro.en-route .intro__brun, .intro.en-route .intro__creme { visibility: hidden; }
 @keyframes intro-creme { 0% { opacity: 0.000; } 5% { opacity: 0.000; } 10% { opacity: 0.000; } 15% { opacity: 0.000; } 20% { opacity: 0.000; } 25% { opacity: 0.000; } 30% { opacity: 0.024; } 35% { opacity: 0.068; } 40% { opacity: 0.129; } 45% { opacity: 0.212; } 50% { opacity: 0.316; } 55% { opacity: 0.428; } 60% { opacity: 0.535; } 65% { opacity: 0.635; } 70% { opacity: 0.725; } 75% { opacity: 0.805; } 80% { opacity: 0.873; } 85% { opacity: 0.927; } 90% { opacity: 0.967; } 95% { opacity: 0.992; } 100% { opacity: 1.000; } }
 @keyframes intro-brun { 0% { opacity: 0.000; } 5% { opacity: 0.001; } 10% { opacity: 0.003; } 15% { opacity: 0.009; } 20% { opacity: 0.038; } 25% { opacity: 0.129; } 30% { opacity: 0.208; } 35% { opacity: 0.264; } 40% { opacity: 0.298; } 45% { opacity: 0.290; } 50% { opacity: 0.235; } 55% { opacity: 0.167; } 60% { opacity: 0.111; } 65% { opacity: 0.071; } 70% { opacity: 0.045; } 75% { opacity: 0.026; } 80% { opacity: 0.014; } 85% { opacity: 0.008; } 90% { opacity: 0.004; } 95% { opacity: 0.001; } 100% { opacity: 0.000; } }
@@ -3901,17 +3901,25 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
      ×1,10 par image à 30 i/s (×1,05 à 60) ; il démarre de zéro, culmine dans
      la boucle, et se pose sans à-coup. Les temps ci-dessous sont des parts de
      DUREE ; les couleurs gardent leurs durées d'avant (≈ 1,1 s chacune). */
-  var DUREE = 3200,                                  // le trajet, de A à B
+  /* (02/12, 7e passe) « enlève encore 0,5 s ; kif-kif le fond noir et le
+     fond beige ; et ensuite quelque chose de fluide, de dynamique, de
+     spectaculaire ». Noir ≈ 1,3 s, beige ≈ 1,3 s (du milieu d'un fondu au
+     milieu de l'autre). Puis LA PLONGÉE : 1 s plus courte, et plus de cloche
+     lente — la vitesse monte (pendant le beige, TB grandit déjà), tient
+     pleine pendant tout le plongeon (le zoom s'emballe : les bords de TB
+     filent hors de l'écran), et se pose à la toute fin. Même plafond qu'avant
+     dans Safari : ×1,10 par image à 30 i/s. Le blanc déferle en 0,5 s. */
+  var DUREE = 2200,                                  // le trajet, de A à B
       ENTREE = 850,                                  // la fin de l'entrée (CSS : 90 + 760 ms)
       DEPART_MAX = 2200,                             // le trajet part au plus tard ici, hero prêt ou non (attendre AVANT de partir, jamais en route)
-      CREME_FIN = 2250,                              // (6e passe) noir → crème et blanc → ocre : faits AVANT, en CSS (1300 → 2250 ms : « le noir 1 s de plus »)
-      FOND2 = [0.20, 0.52],                          // puis, en route : crème → blanc (le crème tient jusqu'à 0,20)
-      ENCRE2 = [0.18, 0.50],                         //                et ocre → noir
-      SEUIL = 0.45, FREIN = 0.15;                    // sans hero prêt (rare), l'horloge ralentit à l'approche de SEUIL
-  var PRESENCE = 0.45,                               // la vapeur du hero naît ici (sous l'intro : on la verra par la fenêtre)
-      OUVRE = [0.56, 0.66],                          // le bouchon de la boucle s'efface (le fond touche au blanc)
-      FENETRE = 0.45,                                // la phrase commence à sortir de la lumière (sous le bouchon : on la découvre dans la fenêtre)
-      CLOCHE_A = 3.0, CLOCHE_B = 1.6;                // la cloche de vitesse : v ∝ x^A (1 − x)^B, sommet à 65 % du trajet
+      CREME_FIN = 1750,                              // noir → crème et blanc → ocre : faits AVANT, en CSS (800 → 1750 ms)
+      FOND2 = [0.24, 0.46],                          // puis, en route : crème → blanc (le crème tient jusqu'à 0,24)
+      ENCRE2 = [0.22, 0.44],                         //                et ocre → noir
+      SEUIL = 0.36, FREIN = 0.15;                    // sans hero prêt (rare), l'horloge ralentit à l'approche de SEUIL
+  var PRESENCE = 0.38,                               // la vapeur du hero naît ici (sous l'intro : on la verra par la fenêtre)
+      OUVRE = [0.47, 0.60],                          // le bouchon de la boucle s'efface (le fond est blanc)
+      FENETRE = 0.36,                                // la phrase commence à sortir de la lumière (sous le bouchon : on la découvre dans la fenêtre)
+      MONTE = 0.40, POSE = 0.78;                     // la vitesse du zoom : monte jusqu'à 0,40, pleine jusqu'à 0,78, puis se pose
   var CX = 44.665, CY = 45.29, HT = 90.58,
       AX = 61, AY = 66.5;                            // le cœur de la boucle basse du B (21 unités de marge)
   var W = innerWidth, H = innerHeight;
@@ -3952,13 +3960,14 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
     if (encre !== encreEcrite) { encreEcrite = encre; scene.style.color = encre; }
   }
   function h0() { return Math.min(45, Math.max(32, W * 0.0295)); }   // le point A : clamp(32px, 2.95vw, 45px), comme la fente
-  /* LA CLOCHE : la progression du zoom (en échelle logarithmique) est
-     l'intégrale d'une vitesse v ∝ x^A (1 − x)^B — nulle au départ, un seul
-     sommet, nulle à l'arrivée. Tabulée une fois (512 pas), lue par
-     interpolation. */
+  /* LA COURBE : la progression du zoom (en échelle logarithmique) est
+     l'intégrale d'une vitesse nulle au départ, qui monte en douceur, TIENT
+     pleine pendant le plongeon, puis retombe à zéro à l'arrivée. Tabulée une
+     fois (512 pas), lue par interpolation. */
+  function lisse(u) { u = cl(u); return u * u * (3 - 2 * u); }
   var CLOCHE = (function () {
     var N = 512, t = new Float32Array(N + 1), s = 0, p = 0;
-    for (var i = 0; i <= N; i++) { var x = i / N, v = Math.pow(x, CLOCHE_A) * Math.pow(1 - x, CLOCHE_B); if (i) s += (p + v) / 2; t[i] = s; p = v; }
+    for (var i = 0; i <= N; i++) { var x = i / N, v = x < MONTE ? lisse(x / MONTE) : x > POSE ? lisse((1 - x) / (1 - POSE)) : 1; if (i) s += (p + v) / 2; t[i] = s; p = v; }
     for (var j = 0; j <= N; j++) t[j] /= s;
     return t;
   })();
