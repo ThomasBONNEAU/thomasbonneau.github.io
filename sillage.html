@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wUuJihFgUYC3W/qdzrIpQiQVaaYIbK7MtSR6LlgpunI=' 'sha256-8CpFS2PEHri+h9pKtzgI3kgRwSaEep7gEqLJhU1fIA4=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-8bbvvckr2nBFfrl56XdXnf7+NartAn4rr+lkL/W1oHc=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wUuJihFgUYC3W/qdzrIpQiQVaaYIbK7MtSR6LlgpunI=' 'sha256-1A1WQQKRJIJAEl8xa1S3TawsM/SymcvlkHacQ4NgTq0=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-UHyM2XPS4eNYkVW4V9XX6KHE2o7J4Rxby5mjZtJpqjA=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sillage — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Design éditorial · Mémoire — Sillage, entre image et automobile est un mémoire réalisé pour ma dernière année de master en direction artistique, né de ma…">
@@ -889,6 +889,10 @@ body.light {
 @keyframes intro-monte { from { transform: translate3d(0, 105%, 0); } to { transform: translate3d(0, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .intro__signe { animation: none; transform: none; } }
 .intro__tb { fill: currentColor; stroke: currentColor; stroke-width: 0.75; stroke-miterlimit: 10; }
+/* (02/12, 4e passe) en route, le fond est dessiné DANS la scène, percé de la
+   boucle basse du B : elle devient la fenêtre sur le hero (voir introTB) */
+.intro.en-route { background: transparent !important; }
+.intro__fond { fill: #000; stroke: none; }
 
 }
 
@@ -924,12 +928,15 @@ body.refraction-on .hero { position: sticky; top: 0; }
   .hero-project-transition { bottom: auto; height: 100lvh; }
 }
 /* LA PRÉSENCE — pendant l'intro et la naissance de la phrase, la couche
-   passe au-dessus de tout, en PRODUIT : son blanc est neutre, ce qui est
+   passe au-dessus du hero, en PRODUIT : son blanc est neutre, ce qui est
    noir le reste (le monogramme, la ligne, la phrase du DOM qui sort de la
    lumière) ; seule la vapeur se voit, derrière. La phrase posée, la couche
    reprend sa place et dessine elle-même la phrase : la même image, au
    pixel près (voir hero-pret). */
-.hero-project-transition.en-presence { z-index: 10001; mix-blend-mode: multiply; }
+.hero-project-transition.en-presence { z-index: 9997; mix-blend-mode: multiply; }
+/* (02/12, 4e passe) SOUS l'intro (avant : 10001, au-dessus) : la vapeur ne se
+   voit plus que par la fenêtre de la boucle du B, puis partout quand on l'a
+   traversée */
 #transitionCanvas { display: block; width: 100%; height: 100%; }
 
 
@@ -3832,7 +3839,7 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
      retirée par le JS (voir introSignature) -->
 <div class="intro" id="intro" aria-hidden="true">
   <span class="intro__fente"><svg class="intro__signe" viewBox="-1 -1 91.33 92.58" focusable="false"><path class="intro__tb" d="M85.35,54.17c-2.4-3.37-6.05-6.03-10.95-7.97-4.63-1.83-10.35-2.81-17.1-2.99,5.46-.65,10.16-1.91,13.93-3.91,4.05-2.15,7.07-4.81,9.05-7.97,1.98-3.17,2.97-6.56,2.97-10.19,0-6.84-2.4-12-7.21-15.51C71.23,2.13,63.68.38,53.39.38c-1.77,0-5.82.13-12.15.38-3.04.17-5.15.25-6.33.25h0s-15.26,0-15.26,0c-4.08,0-7.44-.02-10.07-.06-2.63-.04-4.93-.11-6.88-.19v.39c0-.42-.39,3.74-1.15,12.48-.17,1.45-.34,3.06-.51,4.84-.17,1.78-.39,3.74-.64,5.86l.25.13c1.87-7.39,3.59-12.46,5.16-15.23,1.57-2.76,4.12-4.57,7.65-5.41,3.52-.85,9.7-1.28,18.54-1.28h1.53v68.81c0,5.18-.36,8.88-1.08,11.08-.72,2.21-2.13,3.8-4.21,4.78s-5.8,1.89-11.15,2.74v.25h32.68c6.1,0,11.52-.39,16.08-1.16,7.81-1.31,13.61-3.84,17.41-7.6,3.8-3.75,5.7-8.92,5.7-15.51,0-4.47-1.2-8.4-3.61-11.77ZM67.94,5.18c7.01,3.12,10.51,8.74,10.51,16.84,0,9.28-4.09,15.25-12.28,17.91-7.61,2.47-17.01,3.06-28.05,1.92V2.78c13.31-1.22,23.35-.48,29.82,2.4ZM74.84,83.48c-7.4,4.38-14.46,5.21-21.33,5.63-.65.04-2.14.11-4.05-.12-3.41-.41-5.49-1.48-6.06-1.78-.84-.45-1.7-.92-2.55-1.85-.73-.81-1.29-1.79-1.66-2.93-.72-2.21-1.08-5.9-1.08-11.08v-26.88c12.02-1.3,22.6-.65,31.59,2.11,9.62,2.95,14.43,9.62,14.43,20,0,7.6-3.1,13.23-9.31,16.9Z"/></svg></span>
-  <svg class="intro__scene" viewBox="0 0 89.33 90.58" preserveAspectRatio="xMidYMid meet" focusable="false"><path class="intro__tb" d="M85.35,54.17c-2.4-3.37-6.05-6.03-10.95-7.97-4.63-1.83-10.35-2.81-17.1-2.99,5.46-.65,10.16-1.91,13.93-3.91,4.05-2.15,7.07-4.81,9.05-7.97,1.98-3.17,2.97-6.56,2.97-10.19,0-6.84-2.4-12-7.21-15.51C71.23,2.13,63.68.38,53.39.38c-1.77,0-5.82.13-12.15.38-3.04.17-5.15.25-6.33.25h0s-15.26,0-15.26,0c-4.08,0-7.44-.02-10.07-.06-2.63-.04-4.93-.11-6.88-.19v.39c0-.42-.39,3.74-1.15,12.48-.17,1.45-.34,3.06-.51,4.84-.17,1.78-.39,3.74-.64,5.86l.25.13c1.87-7.39,3.59-12.46,5.16-15.23,1.57-2.76,4.12-4.57,7.65-5.41,3.52-.85,9.7-1.28,18.54-1.28h1.53v68.81c0,5.18-.36,8.88-1.08,11.08-.72,2.21-2.13,3.8-4.21,4.78s-5.8,1.89-11.15,2.74v.25h32.68c6.1,0,11.52-.39,16.08-1.16,7.81-1.31,13.61-3.84,17.41-7.6,3.8-3.75,5.7-8.92,5.7-15.51,0-4.47-1.2-8.4-3.61-11.77ZM67.94,5.18c7.01,3.12,10.51,8.74,10.51,16.84,0,9.28-4.09,15.25-12.28,17.91-7.61,2.47-17.01,3.06-28.05,1.92V2.78c13.31-1.22,23.35-.48,29.82,2.4ZM74.84,83.48c-7.4,4.38-14.46,5.21-21.33,5.63-.65.04-2.14.11-4.05-.12-3.41-.41-5.49-1.48-6.06-1.78-.84-.45-1.7-.92-2.55-1.85-.73-.81-1.29-1.79-1.66-2.93-.72-2.21-1.08-5.9-1.08-11.08v-26.88c12.02-1.3,22.6-.65,31.59,2.11,9.62,2.95,14.43,9.62,14.43,20,0,7.6-3.1,13.23-9.31,16.9Z"/></svg>
+  <svg class="intro__scene" viewBox="0 0 89.33 90.58" preserveAspectRatio="xMidYMid meet" focusable="false"><path class="intro__fond" fill-rule="evenodd" d="M-12000,-12000H12000V12000H-12000ZM74.84,83.48c-7.4,4.38-14.46,5.21-21.33,5.63-.65.04-2.14.11-4.05-.12-3.41-.41-5.49-1.48-6.06-1.78-.84-.45-1.7-.92-2.55-1.85-.73-.81-1.29-1.79-1.66-2.93-.72-2.21-1.08-5.9-1.08-11.08v-26.88c12.02-1.3,22.6-.65,31.59,2.11,9.62,2.95,14.43,9.62,14.43,20,0,7.6-3.1,13.23-9.31,16.9Z"/><path class="intro__fond intro__bouchon" d="M74.84,83.48c-7.4,4.38-14.46,5.21-21.33,5.63-.65.04-2.14.11-4.05-.12-3.41-.41-5.49-1.48-6.06-1.78-.84-.45-1.7-.92-2.55-1.85-.73-.81-1.29-1.79-1.66-2.93-.72-2.21-1.08-5.9-1.08-11.08v-26.88c12.02-1.3,22.6-.65,31.59,2.11,9.62,2.95,14.43,9.62,14.43,20,0,7.6-3.1,13.23-9.31,16.9Z"/><path class="intro__tb" d="M85.35,54.17c-2.4-3.37-6.05-6.03-10.95-7.97-4.63-1.83-10.35-2.81-17.1-2.99,5.46-.65,10.16-1.91,13.93-3.91,4.05-2.15,7.07-4.81,9.05-7.97,1.98-3.17,2.97-6.56,2.97-10.19,0-6.84-2.4-12-7.21-15.51C71.23,2.13,63.68.38,53.39.38c-1.77,0-5.82.13-12.15.38-3.04.17-5.15.25-6.33.25h0s-15.26,0-15.26,0c-4.08,0-7.44-.02-10.07-.06-2.63-.04-4.93-.11-6.88-.19v.39c0-.42-.39,3.74-1.15,12.48-.17,1.45-.34,3.06-.51,4.84-.17,1.78-.39,3.74-.64,5.86l.25.13c1.87-7.39,3.59-12.46,5.16-15.23,1.57-2.76,4.12-4.57,7.65-5.41,3.52-.85,9.7-1.28,18.54-1.28h1.53v68.81c0,5.18-.36,8.88-1.08,11.08-.72,2.21-2.13,3.8-4.21,4.78s-5.8,1.89-11.15,2.74v.25h32.68c6.1,0,11.52-.39,16.08-1.16,7.81-1.31,13.61-3.84,17.41-7.6,3.8-3.75,5.7-8.92,5.7-15.51,0-4.47-1.2-8.4-3.61-11.77ZM67.94,5.18c7.01,3.12,10.51,8.74,10.51,16.84,0,9.28-4.09,15.25-12.28,17.91-7.61,2.47-17.01,3.06-28.05,1.92V2.78c13.31-1.22,23.35-.48,29.82,2.4ZM74.84,83.48c-7.4,4.38-14.46,5.21-21.33,5.63-.65.04-2.14.11-4.05-.12-3.41-.41-5.49-1.48-6.06-1.78-.84-.45-1.7-.92-2.55-1.85-.73-.81-1.29-1.79-1.66-2.93-.72-2.21-1.08-5.9-1.08-11.08v-26.88c12.02-1.3,22.6-.65,31.59,2.11,9.62,2.95,14.43,9.62,14.43,20,0,7.6-3.1,13.23-9.31,16.9Z"/></svg>
 </div>
 <script>
 /* (02/12, sa demande) L'INTRO EN TROIS COULEURS — « écran noir, TB blanc ;
@@ -3851,20 +3858,36 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
        · les couleurs se fondent en Oklab, en deux fondus qui se chevauchent.
    Si le hero tarde, le trajet part quand même (au plus tard 1,5 s) et
    l'horloge ralentit en douceur avant d'entrer dans le B, puis repart.
+   (02/12, 4e passe) « inspire-toi des motion designers ; très beau, très bien
+   exécuté, bien incrusté ; il y a quelque chose à faire entre TB en pleine
+   page et le hero ». Donc un RACCORD, comme au cinéma :
+   · la boucle basse du B devient une FENÊTRE : le fond de l'intro est
+     dessiné dans la scène, percé de cette boucle ; quand tout est blanc, son
+     bouchon s'efface et l'on voit, dedans, le hero déjà vivant — la vapeur,
+     et la phrase qui commence à sortir de la lumière ;
+   · le mouvement de A à B est une seule courbe : TB grandit doucement
+     pendant les couleurs, puis on plonge dans la boucle, et l'on FREINE
+     quand ses bords sortent de l'écran (plus d'arrêt net à pleine vitesse) ;
+     la phrase, qui recule de 1,12 à 1, prend le relais du mouvement ;
+   · B est l'échelle exacte où la boucle couvre l'écran (mesurée pour chaque
+     format, table COUVRE).
    La caméra : la boîte de vue du dessin (viewBox) — TB reste un vecteur, net
    à toutes les tailles. Même contrat pour introSignature (__introCompte). */
 (function introTB() {
   var intro = document.getElementById('intro');
   if (!intro) return;
-  var scene = intro.querySelector('.intro__scene');
-  var DUREE = 2300,                                  // le trajet, de A à B
+  var scene = intro.querySelector('.intro__scene'),
+      fonds = intro.querySelectorAll('.intro__fond'), bouchon = intro.querySelector('.intro__bouchon');
+  var DUREE = 2600,                                  // le trajet, de A à B
       ENTREE = 850,                                  // la fin de l'entrée (CSS : 90 + 760 ms)
       DEPART_MAX = 1500,                             // le trajet part au plus tard ici, hero prêt ou non
       FOND1 = [0.00, 0.42], FOND2 = [0.36, 0.70],    // noir → crème, puis crème → blanc
       ENCRE1 = [0.00, 0.40], ENCRE2 = [0.34, 0.66],  // blanc → ocre, puis ocre → noir
-      CROIT = 4.2,                                   // la courbe de l'échelle (log) : douce au départ, elle accélère jusqu'à B
       SEUIL = 0.62, FREIN = 0.16;                    // sans hero prêt, l'horloge ralentit à l'approche de SEUIL
-  var PRESENCE = 0.56;                               // la vapeur du hero naît ici (le fond est presque blanc)
+  var PRESENCE = 0.56,                               // la vapeur du hero naît ici (sous l'intro : on la verra par la fenêtre)
+      OUVRE = [0.60, 0.72],                          // le bouchon de la boucle s'efface (le fond touche au blanc)
+      FENETRE = 0.50,                                // la phrase commence à sortir de la lumière (sous le bouchon : on la découvre dans la fenêtre)
+      LENT = 0.30, PLONGE = 0.50;                    // la part du zoom pendant les couleurs ; le début de la plongée
   var CX = 44.665, CY = 45.29, HT = 90.58,
       AX = 61, AY = 66.5;                            // le cœur de la boucle basse du B (21 unités de marge)
   var W = innerWidth, H = innerHeight;
@@ -3895,25 +3918,52 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
     var w = (chaud || 0) * Math.sin(Math.PI * k) * (1 - 0.6 * k);
     return [c1[0] + (c2[0] - c1[0]) * k, c1[1] + (c2[1] - c1[1]) * k + ha * w, c1[2] + (c2[2] - c1[2]) * k + hb * w];
   }
-  var fondEcrit = '', encreEcrite = '';
+  var fondEcrit = '', encreEcrite = '', bouchonEcrit = -1, enRoute = false;
   function couleurs(T) {
     var fond = srgb(vers(vers(NOIR, CREME, sinus(seg(T, FOND1)), CHAUD), BLANC, sinus(seg(T, FOND2))));
     var encre = srgb(vers(vers(BLANC, OCRE, sinus(seg(T, ENCRE1))), ENCRE, sinus(seg(T, ENCRE2))));
-    if (fond !== fondEcrit) { fondEcrit = fond; intro.style.backgroundColor = fond; }
+    if (fond !== fondEcrit) {
+      fondEcrit = fond;
+      if (!enRoute) intro.style.backgroundColor = fond;
+      for (var i = 0; i < fonds.length; i++) fonds[i].style.fill = fond;
+    }
+    var o = Math.round((1 - sinus(seg(T, OUVRE))) * 1000) / 1000;
+    if (o !== bouchonEcrit && bouchon) { bouchonEcrit = o; bouchon.style.opacity = o; bouchon.style.visibility = o > 0 ? 'visible' : 'hidden'; }
     if (encre !== encreEcrite) { encreEcrite = encre; scene.style.color = encre; }
   }
   function h0() { return Math.min(45, Math.max(32, W * 0.0295)); }   // le point A : clamp(32px, 2.95vw, 45px), comme la fente
-  /* l'échelle : de k0 (A) à kB (B), une seule courbe exponentielle ; la
-     caméra s'approche du cœur de la boucle, ce point reste où il est à
+  /* la courbe d'un motion designer (cubic-bezier), résolue par dichotomie */
+  function bezier(x1, y1, x2, y2) {
+    return function (X) {
+      if (X <= 0) return 0; if (X >= 1) return 1;
+      var lo = 0, hi = 1, t = 0.5;
+      for (var n = 0; n < 24; n++) { t = (lo + hi) / 2; var x = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t; if (x < X) lo = t; else hi = t; }
+      return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+    };
+  }
+  var plonge = bezier(0.55, 0, 0.12, 1);
+  /* la boucle couvre l'écran à partir de quelle échelle ? demi-hauteur (en
+     unités du dessin) du plus grand rectangle au format de l'écran, centré sur
+     (61 ; 66,5), qui tient dans la boucle (bord de TB compris) — mesuré */
+  var COUVRE = [[0.42, 19.22], [0.46, 18.97], [0.6, 18.02], [0.75, 17.02], [1, 15.37], [1.33, 13.32], [1.6, 11.86], [1.84, 10.75], [2.1, 9.7], [2.4, 8.7]];
+  function couvre(a) {
+    if (a <= COUVRE[0][0]) return COUVRE[0][1];          // très en hauteur : la hauteur de la boucle décide
+    for (var i = 1; i < COUVRE.length; i++) if (a <= COUVRE[i][0]) { var p = COUVRE[i - 1], q = COUVRE[i]; return p[1] + (q[1] - p[1]) * (a - p[0]) / (q[0] - p[0]); }
+    var z = COUVRE[COUVRE.length - 1]; return z[1] * z[0] / a;
+  }
+  /* l'échelle : de k0 (A) à kB (B, la boucle couvre l'écran, 6 % de marge),
+     UNE courbe en échelle logarithmique : une croissance douce pendant les
+     couleurs (LENT), puis la plongée, qui accélère et FREINE à l'arrivée.
+     La caméra s'approche du cœur de la boucle : ce point reste où il est à
      l'écran, tout le reste s'écarte autour. À T = 0 : exactement la fente. */
   function camera(T) {
-    var k0 = h0() / HT, kB = Math.max(W, H) / 14;
-    var f = (Math.exp(CROIT * T) - 1) / (Math.exp(CROIT) - 1);
+    var k0 = h0() / HT, kB = Math.max((H / 2) / (0.94 * couvre(W / H)), k0 * 4);
+    var f = LENT * sinus(T) + (1 - LENT) * plonge((T - PLONGE) / (1 - PLONGE));
     var k = k0 * Math.pow(kB / k0, f);
     var cx = AX - (AX - CX) * k0 / k, cy = AY - (AY - CY) * k0 / k, vw = W / k, vh = H / k;
     scene.setAttribute('viewBox', (cx - vw / 2).toFixed(4) + ' ' + (cy - vh / 2).toFixed(4) + ' ' + vw.toFixed(4) + ' ' + vh.toFixed(4));
   }
-  var t0 = performance.now(), T = -1, vit = 1, prec = 0, pret = false, fin = null, a90 = false, part = false;
+  var t0 = performance.now(), T = -1, vit = 1, prec = 0, pret = false, fin = null, a90 = false, part = false, fenetre = false;
   /* l'entrée faite, on signale (la présence naît derrière, introSignature
      attend le hero) ; le trajet part quand le hero est prêt — la page a fini
      son gros travail — ou au plus tard à DEPART_MAX */
@@ -3927,20 +3977,22 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
     var go = function () { requestAnimationFrame(function (now) {
       T = 0; prec = now; couleurs(0); camera(0);
       if (window.performance && performance.mark) performance.mark('intro-trajet');
-      intro.classList.add('en-route');                 // la fente s'efface, la caméra la reprend au même pixel
+      enRoute = true; intro.classList.add('en-route');   // la fente s'efface, la caméra la reprend au même pixel ; le fond passe dans la scène
       requestAnimationFrame(trajet);
     }); };
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 160 }); else go();
   }
   function trajet(now) {
     var dt = Math.min(64, Math.max(0, now - prec)); prec = now;
-    var vise = pret ? 1 : cl((SEUIL - T) / FREIN);
+    var vise = pret ? 1 : cl((SEUIL - T) / FREIN);   // sans hero prêt, jamais au-delà du seuil (la fenêtre l'attend)
     vit += (vise - vit) * (1 - Math.exp(-dt / 200));
     T = Math.min(1, T + dt / DUREE * vit);
     couleurs(T); camera(T);
     /* la présence (la vapeur du hero, derrière) naît quand le fond touche au
        blanc : sur le brun ou le crème, elle faisait une tache */
     if (T >= PRESENCE && !window.__introPresence) { window.__introPresence = true; window.dispatchEvent(new Event('intro-presence')); }
+    /* la fenêtre s'ouvre : la phrase commence à sortir de la lumière, dedans */
+    if (T >= FENETRE && pret && !fenetre) { fenetre = true; intro.dispatchEvent(new Event('intro-fenetre')); }
     if (T >= 1) { var f = fin; fin = null; if (f) f(); return; }
     requestAnimationFrame(trajet);
   }
@@ -9472,17 +9524,27 @@ function figerLettres(nom) {
   const compte = window.__introCompte || { debut: performance.now(), a90: () => true, finir: r => r() };
   setTimeout(presence, Math.max(0, compte.debut + PRESENCE - performance.now()));
 
-  /* le compte file à 100, puis tout l'écran s'efface en fondu */
+  /* (02/12, 4e passe) la phrase sort de la lumière DÈS que la boucle du B
+     s'ouvre sur le hero : on la voit naître dans la fenêtre, puis on y entre */
+  let entree = false;
+  function entrerPhrase(retard) {
+    if (entree) return;
+    entree = true;
+    setTimeout(() => phrase.classList.add('phrase-entre'), retard);
+    setTimeout(() => { phrase.classList.remove('phrase-attente', 'phrase-entre'); fini(); },
+               retard + PHRASE + DECALAGE + 60);
+  }
+  intro.addEventListener('intro-fenetre', () => entrerPhrase(0), { once: true });
+  /* le trajet arrive : la boucle couvre l'écran, l'intro s'efface (on ne la
+     voit déjà plus) */
   function basculer() {
     if (bascule) return;
     bascule = true;
     compte.finir(() => setTimeout(() => {
       intro.classList.add('is-retrait');
       setTimeout(() => { indiceTot = true; updateIndice(); }, RETRAIT + 250);
-      setTimeout(() => phrase.classList.add('phrase-entre'), PHRASE_APRES);   // la phrase sort de la lumière
+      entrerPhrase(PHRASE_APRES);                        // sans fenêtre (ancien contrat) : comme avant
       setTimeout(() => intro.remove(), RETRAIT + 40);
-      setTimeout(() => { phrase.classList.remove('phrase-attente', 'phrase-entre'); fini(); },
-                 PHRASE_APRES + PHRASE + DECALAGE + 60);
     }, FIN));
   }
   /* le compte est à 90 : on bascule si le hero est prêt, sinon dès qu'il
