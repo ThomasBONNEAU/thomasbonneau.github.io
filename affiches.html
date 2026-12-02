@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ie6JcHNXtrBkVNPJNyFwl8EV/WUq1zKa0LRRMYkn7ik=' 'sha256-8JjTRPXs9dgTV74qLprME7jP4BLOYDsHbdZvunxsXnI=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-8bbvvckr2nBFfrl56XdXnf7+NartAn4rr+lkL/W1oHc=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ie6JcHNXtrBkVNPJNyFwl8EV/WUq1zKa0LRRMYkn7ik=' 'sha256-8CpFS2PEHri+h9pKtzgI3kgRwSaEep7gEqLJhU1fIA4=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-8bbvvckr2nBFfrl56XdXnf7+NartAn4rr+lkL/W1oHc=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Affiches — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Affiches · Composition — Affiche réalisée pour une exposition fictive en hommage à Jean Widmer, réinterprétant son travail dans un langage contemporain.…">
@@ -857,22 +857,22 @@ body.light {
    qu'elle attend */
 .hero-phrase.phrase-mesure .mot { filter: none !important; opacity: 1 !important; transform: none !important; animation: none !important; }
 
-/* ══ L'INTRO — TROIS COULEURS, À L'INVERSE (02/12, ESSAI à sa demande) ══
-   Écran BLANC, TB NOIR qui monte. Puis le fond passe au CRÈME et TB à l'OCRE
-   (les couleurs de l'À propos), et TB grandit ; puis le fond passe au NOIR
-   et TB au BLANC. On entre dans le fût de TB, au milieu : sa bande blanche
-   s'élargit jusqu'à tout l'écran, et ce blanc est celui du hero. TB est le
+/* ══ L'INTRO — TROIS COULEURS (02/12, ESSAI à sa demande) ══════════════
+   Écran NOIR, TB BLANC qui monte. Puis le fond passe au CRÈME et TB à l'OCRE
+   (les couleurs de l'À propos), et TB grandit ; puis le fond passe au BLANC
+   et TB au NOIR. Quand le hero est prêt, TB prend tout l'écran : on entre
+   dans le B, par sa boucle basse, jusqu'au blanc de la page. TB est le
    tracé d'origine (logo_2.svg) en vecteurs : net à toutes les tailles. Tout
-   est mené par le script juste après le HTML de l'intro. Retours :
-   index-avant-intro-inverse.html (noir → blanc), index-avant-intro-trois-couleurs.html */
+   est mené par le script juste après le HTML de l'intro. Plus de compte
+   0 → 100. Retour : index-avant-intro-trois-couleurs.html */
 .intro {
   position: fixed; inset: 0; z-index: 10000;
-  background: #fff;   /* (02/12, l'inverse) on part du blanc */
+  background: #000;   /* (02/12) « noir 100 % au premier » */
   pointer-events: none;
 }
 /* (10/11) LA FIN : tout l'écran s'efface d'un fondu (ici, blanc sur blanc) */
 .intro.is-retrait { opacity: 0; transition: opacity 700ms cubic-bezier(0.4, 0, 0.3, 1); }
-.intro__scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; color: rgb(16,16,20); visibility: hidden; }
+.intro__scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; color: #fff; visibility: hidden; }
 .intro.en-route .intro__scene { visibility: visible; }
 /* L'ENTRÉE : TB monte dans sa fente — une animation du navigateur (transform),
    qui tourne même pendant que la page se prépare ; posée au pixel près là où
@@ -880,7 +880,7 @@ body.light {
 .intro__fente { position: absolute; left: 50%; top: 50%; display: block; overflow: hidden;
   width: calc(clamp(32px, 2.95vw, 45px) * 91.33 / 90.58); height: calc(clamp(32px, 2.95vw, 45px) * 92.58 / 90.58);
   transform: translate(-50%, -50%); }
-.intro__signe { display: block; width: 100%; height: 100%; color: rgb(16,16,20); overflow: visible;
+.intro__signe { display: block; width: 100%; height: 100%; color: #fff; overflow: visible;
   transform: translate3d(0, 105%, 0); animation: intro-monte 760ms cubic-bezier(0.16, 1, 0.3, 1) 90ms forwards; }
 .intro.en-route .intro__fente { visibility: hidden; }
 @keyframes intro-monte { from { transform: translate3d(0, 105%, 0); } to { transform: translate3d(0, 0, 0); } }
@@ -3825,7 +3825,7 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
 </head>
 <body class="light">
 
-<!-- L'INTRO : le monogramme (Documents/perso/logo_2.svg, son tracé intact), blanc → crème → noir, puis le blanc de TB ;
+<!-- L'INTRO : le monogramme (Documents/perso/logo_2.svg, son tracé intact), noir → crème → blanc ;
      retirée par le JS (voir introSignature) -->
 <div class="intro" id="intro" aria-hidden="true">
   <span class="intro__fente"><svg class="intro__signe" viewBox="-1 -1 91.33 92.58" focusable="false"><path class="intro__tb" d="M85.35,54.17c-2.4-3.37-6.05-6.03-10.95-7.97-4.63-1.83-10.35-2.81-17.1-2.99,5.46-.65,10.16-1.91,13.93-3.91,4.05-2.15,7.07-4.81,9.05-7.97,1.98-3.17,2.97-6.56,2.97-10.19,0-6.84-2.4-12-7.21-15.51C71.23,2.13,63.68.38,53.39.38c-1.77,0-5.82.13-12.15.38-3.04.17-5.15.25-6.33.25h0s-15.26,0-15.26,0c-4.08,0-7.44-.02-10.07-.06-2.63-.04-4.93-.11-6.88-.19v.39c0-.42-.39,3.74-1.15,12.48-.17,1.45-.34,3.06-.51,4.84-.17,1.78-.39,3.74-.64,5.86l.25.13c1.87-7.39,3.59-12.46,5.16-15.23,1.57-2.76,4.12-4.57,7.65-5.41,3.52-.85,9.7-1.28,18.54-1.28h1.53v68.81c0,5.18-.36,8.88-1.08,11.08-.72,2.21-2.13,3.8-4.21,4.78s-5.8,1.89-11.15,2.74v.25h32.68c6.1,0,11.52-.39,16.08-1.16,7.81-1.31,13.61-3.84,17.41-7.6,3.8-3.75,5.7-8.92,5.7-15.51,0-4.47-1.2-8.4-3.61-11.77ZM67.94,5.18c7.01,3.12,10.51,8.74,10.51,16.84,0,9.28-4.09,15.25-12.28,17.91-7.61,2.47-17.01,3.06-28.05,1.92V2.78c13.31-1.22,23.35-.48,29.82,2.4ZM74.84,83.48c-7.4,4.38-14.46,5.21-21.33,5.63-.65.04-2.14.11-4.05-.12-3.41-.41-5.49-1.48-6.06-1.78-.84-.45-1.7-.92-2.55-1.85-.73-.81-1.29-1.79-1.66-2.93-.72-2.21-1.08-5.9-1.08-11.08v-26.88c12.02-1.3,22.6-.65,31.59,2.11,9.62,2.95,14.43,9.62,14.43,20,0,7.6-3.1,13.23-9.31,16.9Z"/></svg></span>
@@ -3836,21 +3836,18 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
    progressivement un fond beige et TB marron, et TB grandit ; on arrive au
    fond blanc, et TB prend toute sa place sur l'écran et devient noir ».
    (02/12, 2e passe) « comme l'Index : très épuré, fluide, homogène ; l'échelle
-   d'un point A à un point B ; noir 100 % au début ».
-   (02/12, 3e passe, ESSAI) « l'effet inverse : du blanc, après beige, après
-   noir ; centré au milieu ; ça finirait par le TB blanc, et le blanc fait
-   apparaître la page du hero, qui est blanche ». Donc :
-   1 · L'ENTRÉE — sur le blanc, TB (noir) monte dans sa fente : une animation du
+   d'un point A à un point B ; noir 100 % au début ». Donc :
+   1 · L'ENTRÉE — sur le noir pur, TB monte dans sa fente : une animation du
        NAVIGATEUR (CSS), qui reste fluide pendant que la page se prépare (la
        photo de Sillage, les textures, les lettres : 0,1 → 0,9 s de travail).
    2 · LE TRAJET — une fois ce travail fait (le hero prêt), UNE SEULE HORLOGE
        (T, de 0 à 1), comme l'Index, mène tout et rien ne s'arrête en route :
-       · l'échelle est UN mouvement de A (TB, petit, au centre) à B (le fût
-         de TB, au milieu : sa bande blanche s'élargit jusqu'à tout l'écran) :
-         une seule courbe, en échelle logarithmique, qui accélère sans à-coup ;
+       · l'échelle est UN mouvement de A (TB, petit, au centre) à B (le cœur de
+         la boucle basse du B, plein écran) : une seule courbe, en échelle
+         logarithmique, qui accélère sans à-coup ;
        · les couleurs se fondent en Oklab, en deux fondus qui se chevauchent.
    Si le hero tarde, le trajet part quand même (au plus tard 1,5 s) et
-   l'horloge ralentit en douceur avant d'entrer dans le fût, puis repart.
+   l'horloge ralentit en douceur avant d'entrer dans le B, puis repart.
    La caméra : la boîte de vue du dessin (viewBox) — TB reste un vecteur, net
    à toutes les tailles. Même contrat pour introSignature (__introCompte). */
 (function introTB() {
@@ -3860,21 +3857,21 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
   var DUREE = 2300,                                  // le trajet, de A à B
       ENTREE = 850,                                  // la fin de l'entrée (CSS : 90 + 760 ms)
       DEPART_MAX = 1500,                             // le trajet part au plus tard ici, hero prêt ou non
-      FOND1 = [0.00, 0.42], FOND2 = [0.36, 0.70],    // blanc → crème, puis crème → noir
-      ENCRE1 = [0.00, 0.40], ENCRE2 = [0.34, 0.66],  // noir → ocre, puis ocre → blanc
+      FOND1 = [0.00, 0.42], FOND2 = [0.36, 0.70],    // noir → crème, puis crème → blanc
+      ENCRE1 = [0.00, 0.40], ENCRE2 = [0.34, 0.66],  // blanc → ocre, puis ocre → noir
       CROIT = 4.2,                                   // la courbe de l'échelle (log) : douce au départ, elle accélère jusqu'à B
       SEUIL = 0.62, FREIN = 0.16;                    // sans hero prêt, l'horloge ralentit à l'approche de SEUIL
-  var PRESENCE = 0.74;                               // la vapeur du hero naît ici : le fond est noir (en produit, rien ne s'y voit), TB blanc
+  var PRESENCE = 0.56;                               // la vapeur du hero naît ici (le fond est presque blanc)
   var CX = 44.665, CY = 45.29, HT = 90.58,
-      AX = 35.82, AY = 45.29, DEMI = 2.66;           // le fût de TB (x 33,16 → 38,48), à mi-hauteur du dessin
+      AX = 61, AY = 66.5;                            // le cœur de la boucle basse du B (21 unités de marge)
   var W = innerWidth, H = innerHeight;
   if (window.ResizeObserver) new ResizeObserver(function (es) { var r = es[0].contentRect; if (r.width > 0 && r.height > 0) { W = r.width; H = r.height; } }).observe(scene);
   else addEventListener('resize', function () { W = innerWidth; H = innerHeight; });
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function seg(T, s) { return cl((T - s[0]) / (s[1] - s[0])); }
   function sinus(x) { return 0.5 - 0.5 * Math.cos(Math.PI * cl(x)); }
-  /* les fondus dans un espace de couleur PERÇU (Oklab) ; entre le crème et le
-     noir, une pointe de brun, plus marquée dans le sombre */
+  /* les fondus dans un espace de couleur PERÇU (Oklab) ; du noir au crème, une
+     pointe de brun, plus marquée dans le sombre : la lumière se réchauffe */
   function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
   function nonlin(c) { c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; return Math.max(0, Math.min(255, Math.round(c * 255))); }
   function oklab(c) {
@@ -3889,8 +3886,7 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
     var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3), q = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
     return 'rgb(' + nonlin(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q) + ',' + nonlin(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q) + ',' + nonlin(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * q) + ')';
   }
-  var NOIR = oklab([0, 0, 0]), CREME = oklab([244, 236, 218]),   /* (l'inverse) un beige un peu plus franc que le crème du site : venant du blanc, celui-ci ne se voyait pas */
-       OCRE = oklab([193, 103, 0]), BLANC = oklab([255, 255, 255]), ENCRE = oklab([16, 16, 20]);
+  var NOIR = oklab([0, 0, 0]), CREME = oklab([252, 250, 235]), OCRE = oklab([193, 103, 0]), BLANC = oklab([255, 255, 255]), ENCRE = oklab([16, 16, 20]);
   var CHAUD = 0.034, ha = Math.cos(68 * Math.PI / 180), hb = Math.sin(68 * Math.PI / 180);
   function vers(c1, c2, k, chaud) {
     var w = (chaud || 0) * Math.sin(Math.PI * k) * (1 - 0.6 * k);
@@ -3898,18 +3894,17 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
   }
   var fondEcrit = '', encreEcrite = '';
   function couleurs(T) {
-    var fond = srgb(vers(vers(NOIR, CREME, 1 - sinus(seg(T, FOND2)), CHAUD), BLANC, 1 - sinus(seg(T, FOND1))));
-    var encre = srgb(vers(vers(BLANC, OCRE, 1 - sinus(seg(T, ENCRE2))), ENCRE, 1 - sinus(seg(T, ENCRE1))));
+    var fond = srgb(vers(vers(NOIR, CREME, sinus(seg(T, FOND1)), CHAUD), BLANC, sinus(seg(T, FOND2))));
+    var encre = srgb(vers(vers(BLANC, OCRE, sinus(seg(T, ENCRE1))), ENCRE, sinus(seg(T, ENCRE2))));
     if (fond !== fondEcrit) { fondEcrit = fond; intro.style.backgroundColor = fond; }
     if (encre !== encreEcrite) { encreEcrite = encre; scene.style.color = encre; }
   }
   function h0() { return Math.min(45, Math.max(32, W * 0.0295)); }   // le point A : clamp(32px, 2.95vw, 45px), comme la fente
   /* l'échelle : de k0 (A) à kB (B), une seule courbe exponentielle ; la
-     caméra s'approche du fût, ce point reste où il est à l'écran, tout le
-     reste s'écarte autour. À T = 0 : exactement la fente. À T = 1, le blanc
-     du fût déborde l'écran des deux côtés. */
+     caméra s'approche du cœur de la boucle, ce point reste où il est à
+     l'écran, tout le reste s'écarte autour. À T = 0 : exactement la fente. */
   function camera(T) {
-    var k0 = h0() / HT, kB = Math.max((W / 2 + Math.abs(AX - CX) * k0) / (DEMI * 0.88), H / 2 / 30);
+    var k0 = h0() / HT, kB = Math.max(W, H) / 14;
     var f = (Math.exp(CROIT * T) - 1) / (Math.exp(CROIT) - 1);
     var k = k0 * Math.pow(kB / k0, f);
     var cx = AX - (AX - CX) * k0 / k, cy = AY - (AY - CY) * k0 / k, vw = W / k, vh = H / k;
@@ -3940,8 +3935,8 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
     vit += (vise - vit) * (1 - Math.exp(-dt / 200));
     T = Math.min(1, T + dt / DUREE * vit);
     couleurs(T); camera(T);
-    /* la présence (la vapeur du hero, en produit par-dessus) naît quand le
-       fond est noir — elle ne se voit que dans le blanc de TB, qui grandit */
+    /* la présence (la vapeur du hero, derrière) naît quand le fond touche au
+       blanc : sur le brun ou le crème, elle faisait une tache */
     if (T >= PRESENCE && !window.__introPresence) { window.__introPresence = true; window.dispatchEvent(new Event('intro-presence')); }
     if (T >= 1) { var f = fin; fin = null; if (f) f(); return; }
     requestAnimationFrame(trajet);
@@ -3950,7 +3945,7 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
     debut: t0 + 250,
     presence: true,                                  // c'est l'intro qui annonce la présence (voir trajet)
     a90: function () { return a90; },
-    /* le hero est prêt : le trajet part (ou file) jusqu'au fût, puis on rappelle */
+    /* le hero est prêt : le trajet part (ou file) jusqu'à B, puis on rappelle */
     finir: function (rappel) { pret = true; if (!fin) fin = rappel; }
   };
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
