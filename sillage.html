@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wUuJihFgUYC3W/qdzrIpQiQVaaYIbK7MtSR6LlgpunI=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-J++e0pExpT+wF3VrV6UZxjbCLcDRgORBg5q6xfBF69w=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wUuJihFgUYC3W/qdzrIpQiQVaaYIbK7MtSR6LlgpunI=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-D4PL1QMH2MNL++PHMA6o4atm02xjXa9gGZ15e3Qkbd0=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Sillage — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Design éditorial · Mémoire — Sillage, entre image et automobile est un mémoire réalisé pour ma dernière année de master en direction artistique, né de ma…">
@@ -9721,6 +9721,7 @@ uniform vec2  uPropre;    // (26/11) de x à y, la photo devient exacte : 0,64 �
 #define DILUE 0.6
 #define NET 0.45
 ${LETTRES ? '#define LETTRES' : ''}
+${sourisFine.matches ? '#define CREUSE' : ''}
 ${CHAMP_IO}
 
 float smoother(float a, float b, float x) {
@@ -10001,7 +10002,16 @@ void main() {
      lumière, à peine ; au repos, le texte est net. */
   float traverse = 4.0 * vis * (1.0 - vis) * (1.0 - focus) * fin;
   vec3  hero = traverse > 0.02 ? lumiere(heroVu, 1.0 + 0.8 * traverse, lilas, 1.0) : heroVu;
-  vec3 col = surface * mix(vec3(1.0), hero, encre);
+  /* (02/12, sa demande, à la souris) LA PHRASE S'OUVRE SOUS LE CURSEUR : là
+     où le curseur dévoile la photo, l'encre devient transparente — on voit
+     l'image à travers les lettres ; ailleurs, la phrase reste noire. Ne suit
+     que l'ouverture du curseur (Rp, déjà éteinte au défilement) : la
+     transition ne change pas. */
+  float encreVue = encre;
+#ifdef CREUSE
+  encreVue *= 1.0 - smoother(0.04, 0.62, Rp);
+#endif
+  vec3 col = surface * mix(vec3(1.0), hero, encreVue);
 
   /* garantie : photographie strictement propre, identique à la frame DOM */
   vec3 propre = texture(uProjectTexture, vUv).rgb;
