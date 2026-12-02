@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-O1w+2nthyn2Ss3u/yx9WIs8dFvcJlK/evaB0SUr47Fw=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-FYnLElc2GruoiD+/AGHuXaaNp0yS0MdNsx+bnviFQvo=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-O1w+2nthyn2Ss3u/yx9WIs8dFvcJlK/evaB0SUr47Fw=' 'sha256-BrFceFYCmteySvViVcf2XQMpU5UjBiM9B/Rl/SeKpMI=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-FYnLElc2GruoiD+/AGHuXaaNp0yS0MdNsx+bnviFQvo=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Studio Synapse — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Identité visuelle · Direction artistique — Studio Synapse est un collectif de quatre étudiants réuni autour de la création d’identités visuelles. J’ai…">
@@ -857,68 +857,24 @@ body.light {
    qu'elle attend */
 .hero-phrase.phrase-mesure .mot { filter: none !important; opacity: 1 !important; transform: none !important; animation: none !important; }
 
-/* ══ L'INTRO — LE MONOGRAMME ET SA LIGNE (retour du 10/11, à sa demande) ══
-   Un écran blanc. Le monogramme (le fichier d'origine) monte dans son masque ;
-   dessous, une petite ligne se remplit (19/11) de 0 à 100, très vite, et le
-   chiffre, accroché à son bout, la traverse en comptant (voir le compte, juste
-   après le HTML de l'intro). À 100, tout l'écran s'efface d'un fondu. */
+/* ══ L'INTRO — TROIS COULEURS (02/12, ESSAI à sa demande) ══════════════
+   Écran NOIR, TB BLANC qui monte. Puis le fond passe au CRÈME et TB à l'OCRE
+   (les couleurs de l'À propos), et TB grandit ; puis le fond passe au BLANC
+   et TB au NOIR. Quand le hero est prêt, TB prend tout l'écran : on entre
+   dans le B, par sa boucle basse, jusqu'au blanc de la page. TB est le
+   tracé d'origine (logo_2.svg) en vecteurs : net à toutes les tailles. Tout
+   est mené par le script juste après le HTML de l'intro. Plus de compte
+   0 → 100. Retour : index-avant-intro-trois-couleurs.html */
 .intro {
   position: fixed; inset: 0; z-index: 10000;
-  display: grid; place-items: center;
-  background: #fff;
+  background: #101014;
   pointer-events: none;
 }
-/* (10/11) LA FIN : tout l'écran s'efface d'un fondu (celle qu'il a gardée) */
+/* (10/11) LA FIN : tout l'écran s'efface d'un fondu (ici, blanc sur blanc) */
 .intro.is-retrait { opacity: 0; transition: opacity 700ms cubic-bezier(0.4, 0, 0.3, 1); }
+.intro__scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: hidden; color: #fff; }
+.intro__tb { fill: currentColor; stroke: currentColor; stroke-width: 0.75; stroke-miterlimit: 10; }
 
-.intro__bloc { display: flex; flex-direction: column; align-items: center; gap: clamp(17px, 1.9vw, 24px); }
-.intro__masque { display: block; overflow: hidden; }
-.intro__signe {
-  display: block;
-  /* une signature, pas un logo : 70 % de sa taille d'origine, tout le
-     blanc autour */
-  height: clamp(32px, 2.95vw, 45px); width: auto;
-  transform: translate3d(0, 105%, 0);
-  /* l'entrée part dès le premier affichage, sans attendre le script : si la
-     page met du temps à se lire, le monogramme est déjà là pour le couvrir */
-  animation: intro-monte 420ms cubic-bezier(0.16, 1, 0.3, 1) 100ms forwards;
-}
-/* la ligne : (19/11, « plus petite ») un filet court, d'un pixel d'écran, sur
-   sa réserve ; le chiffre, dessous, suit son bout (posé par le compte) */
-.intro__ligne { position: relative; width: clamp(54px, 4.4vw, 70px); height: 1px; }
-@media (min-resolution: 2dppx) { .intro__ligne { height: 0.5px; } }
-.intro__regle {
-  position: absolute; inset: 0;
-  background: rgba(16, 16, 20, 0.1);
-  transform-origin: 0 50%; transform: scaleX(0);
-  animation: intro-regle 340ms cubic-bezier(0.16, 1, 0.3, 1) 300ms forwards;
-}
-.intro__trait {
-  position: absolute; inset: 0;
-  background: #101014;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-.intro__masque--pct { position: absolute; left: 0; top: calc(100% + 7px); font-size: 10px; transform: translate3d(0, 0, 0) translateX(-50%); }
-.intro__pct {
-  display: block; min-width: 4ch; text-align: center;
-  font-family: 'LumaSans', 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 400; font-size: 10px; line-height: 1.5;
-  letter-spacing: 0.08em; font-variant-numeric: tabular-nums;
-  color: rgba(16, 16, 20, 0.55);
-  transform: translate3d(0, 105%, 0);
-  animation: intro-monte 340ms cubic-bezier(0.16, 1, 0.3, 1) 330ms forwards;
-}
-
-@keyframes intro-monte  { from { transform: translate3d(0, 105%, 0); } to { transform: translate3d(0, 0, 0); } }
-@keyframes intro-regle  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-
-/* MOUVEMENT RÉDUIT — le monogramme et sa ligne, posés, à 90 %, un instant */
-@media (prefers-reduced-motion: reduce) {
-  .intro, .intro * { animation: none !important; }
-  .intro__signe, .intro__pct { transform: none; }
-  .intro__regle { transform: none; }
-}
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -3857,74 +3813,117 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
 </head>
 <body class="light">
 
-<!-- L'INTRO : le monogramme (Documents/perso/logo_2.svg, intact, en masque),
-     qui se remplit d'ocre puis de noir ; retirée par le JS (voir introSignature) -->
+<!-- L'INTRO : le monogramme (Documents/perso/logo_2.svg, son tracé intact), noir → crème → blanc ;
+     retirée par le JS (voir introSignature) -->
 <div class="intro" id="intro" aria-hidden="true">
-  <div class="intro__bloc">
-    <span class="intro__masque"><img class="intro__signe" alt="" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iQ2FscXVlXzEiIGRhdGEtbmFtZT0iQ2FscXVlIDEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDg5LjMzIDkwLjU4Ij4KICA8ZGVmcz4KICAgIDxzdHlsZT4KICAgICAgLmNscy0xIHsKICAgICAgICBmaWxsOiAjMWQxZDFiOwogICAgICAgIHN0cm9rZTogIzFkMWQxYjsKICAgICAgICBzdHJva2UtbWl0ZXJsaW1pdDogMTA7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAuNzVweDsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPHBhdGggY2xhc3M9ImNscy0xIiBkPSJNODUuMzUsNTQuMTdjLTIuNC0zLjM3LTYuMDUtNi4wMy0xMC45NS03Ljk3LTQuNjMtMS44My0xMC4zNS0yLjgxLTE3LjEtMi45OSw1LjQ2LS42NSwxMC4xNi0xLjkxLDEzLjkzLTMuOTEsNC4wNS0yLjE1LDcuMDctNC44MSw5LjA1LTcuOTcsMS45OC0zLjE3LDIuOTctNi41NiwyLjk3LTEwLjE5LDAtNi44NC0yLjQtMTItNy4yMS0xNS41MUM3MS4yMywyLjEzLDYzLjY4LjM4LDUzLjM5LjM4Yy0xLjc3LDAtNS44Mi4xMy0xMi4xNS4zOC0zLjA0LjE3LTUuMTUuMjUtNi4zMy4yNWgwcy0xNS4yNiwwLTE1LjI2LDBjLTQuMDgsMC03LjQ0LS4wMi0xMC4wNy0uMDYtMi42My0uMDQtNC45My0uMTEtNi44OC0uMTl2LjM5YzAtLjQyLS4zOSwzLjc0LTEuMTUsMTIuNDgtLjE3LDEuNDUtLjM0LDMuMDYtLjUxLDQuODQtLjE3LDEuNzgtLjM5LDMuNzQtLjY0LDUuODZsLjI1LjEzYzEuODctNy4zOSwzLjU5LTEyLjQ2LDUuMTYtMTUuMjMsMS41Ny0yLjc2LDQuMTItNC41Nyw3LjY1LTUuNDEsMy41Mi0uODUsOS43LTEuMjgsMTguNTQtMS4yOGgxLjUzdjY4LjgxYzAsNS4xOC0uMzYsOC44OC0xLjA4LDExLjA4LS43MiwyLjIxLTIuMTMsMy44LTQuMjEsNC43OHMtNS44LDEuODktMTEuMTUsMi43NHYuMjVoMzIuNjhjNi4xLDAsMTEuNTItLjM5LDE2LjA4LTEuMTYsNy44MS0xLjMxLDEzLjYxLTMuODQsMTcuNDEtNy42LDMuOC0zLjc1LDUuNy04LjkyLDUuNy0xNS41MSwwLTQuNDctMS4yLTguNC0zLjYxLTExLjc3Wk02Ny45NCw1LjE4YzcuMDEsMy4xMiwxMC41MSw4Ljc0LDEwLjUxLDE2Ljg0LDAsOS4yOC00LjA5LDE1LjI1LTEyLjI4LDE3LjkxLTcuNjEsMi40Ny0xNy4wMSwzLjA2LTI4LjA1LDEuOTJWMi43OGMxMy4zMS0xLjIyLDIzLjM1LS40OCwyOS44MiwyLjRaTTc0Ljg0LDgzLjQ4Yy03LjQsNC4zOC0xNC40Niw1LjIxLTIxLjMzLDUuNjMtLjY1LjA0LTIuMTQuMTEtNC4wNS0uMTItMy40MS0uNDEtNS40OS0xLjQ4LTYuMDYtMS43OC0uODQtLjQ1LTEuNy0uOTItMi41NS0xLjg1LS43My0uODEtMS4yOS0xLjc5LTEuNjYtMi45My0uNzItMi4yMS0xLjA4LTUuOS0xLjA4LTExLjA4di0yNi44OGMxMi4wMi0xLjMsMjIuNi0uNjUsMzEuNTksMi4xMSw5LjYyLDIuOTUsMTQuNDMsOS42MiwxNC40MywyMCwwLDcuNi0zLjEsMTMuMjMtOS4zMSwxNi45WiIvPgo8L3N2Zz4="></span>
-    <span class="intro__ligne"><span class="intro__regle"></span><span class="intro__trait"></span><span class="intro__masque intro__masque--pct"><span class="intro__pct">0%</span></span></span>
-  </div>
+  <svg class="intro__scene" viewBox="0 0 89.33 90.58" preserveAspectRatio="xMidYMid meet" focusable="false">
+    <defs><clipPath id="introFente"><rect x="-1" y="-1" width="91.33" height="92.58"/></clipPath></defs>
+    <g clip-path="url(#introFente)"><path class="intro__tb" transform="translate(0 96)" d="M85.35,54.17c-2.4-3.37-6.05-6.03-10.95-7.97-4.63-1.83-10.35-2.81-17.1-2.99,5.46-.65,10.16-1.91,13.93-3.91,4.05-2.15,7.07-4.81,9.05-7.97,1.98-3.17,2.97-6.56,2.97-10.19,0-6.84-2.4-12-7.21-15.51C71.23,2.13,63.68.38,53.39.38c-1.77,0-5.82.13-12.15.38-3.04.17-5.15.25-6.33.25h0s-15.26,0-15.26,0c-4.08,0-7.44-.02-10.07-.06-2.63-.04-4.93-.11-6.88-.19v.39c0-.42-.39,3.74-1.15,12.48-.17,1.45-.34,3.06-.51,4.84-.17,1.78-.39,3.74-.64,5.86l.25.13c1.87-7.39,3.59-12.46,5.16-15.23,1.57-2.76,4.12-4.57,7.65-5.41,3.52-.85,9.7-1.28,18.54-1.28h1.53v68.81c0,5.18-.36,8.88-1.08,11.08-.72,2.21-2.13,3.8-4.21,4.78s-5.8,1.89-11.15,2.74v.25h32.68c6.1,0,11.52-.39,16.08-1.16,7.81-1.31,13.61-3.84,17.41-7.6,3.8-3.75,5.7-8.92,5.7-15.51,0-4.47-1.2-8.4-3.61-11.77ZM67.94,5.18c7.01,3.12,10.51,8.74,10.51,16.84,0,9.28-4.09,15.25-12.28,17.91-7.61,2.47-17.01,3.06-28.05,1.92V2.78c13.31-1.22,23.35-.48,29.82,2.4ZM74.84,83.48c-7.4,4.38-14.46,5.21-21.33,5.63-.65.04-2.14.11-4.05-.12-3.41-.41-5.49-1.48-6.06-1.78-.84-.45-1.7-.92-2.55-1.85-.73-.81-1.29-1.79-1.66-2.93-.72-2.21-1.08-5.9-1.08-11.08v-26.88c12.02-1.3,22.6-.65,31.59,2.11,9.62,2.95,14.43,9.62,14.43,20,0,7.6-3.1,13.23-9.31,16.9Z"/></g>
+  </svg>
 </div>
 <script>
-/* (19/11, sa demande) LE COMPTE : « une petite ligne, et le chiffre qui la
-   traverse : 0, 1, 2, 3… jusqu'à 100, il change en même temps qu'il bouge, et
-   très vite — on n'est pas obligé de tout voir ». Mené ici, dès l'arrivée du
-   HTML (sans attendre le reste de la page), image par image : le compteur CSS
-   d'avant, Safari ne le redessinait pas en route (on voyait 0, puis 90).
-   0 → 90 en 0,76 s ; s'il faut attendre le hero, le compte avance encore, de
-   moins en moins vite (jamais figé) ; quand le hero est prêt, il file à 100. */
-(function compteIntro() {
+/* (02/12, sa demande) L'INTRO EN TROIS COULEURS — « écran noir, TB blanc ;
+   progressivement un fond beige et TB marron, et TB grandit ; on arrive au
+   fond blanc, et TB prend toute sa place sur l'écran et devient noir ».
+   Mené ici, dès l'arrivée du HTML, image par image. La caméra : la boîte de
+   vue du dessin (viewBox) — TB reste un vecteur, net à toutes les tailles.
+   Même contrat qu'avant pour introSignature (__introCompte : debut, a90,
+   finir) : « a90 » = le blanc est atteint ; « finir » = on entre dans le B. */
+(function introTB() {
   var intro = document.getElementById('intro');
   if (!intro) return;
-  var ligne = intro.querySelector('.intro__ligne'), trait = intro.querySelector('.intro__trait'),
-      porteur = intro.querySelector('.intro__masque--pct'), chiffre = intro.querySelector('.intro__pct');
-  var DEPART = 330, MONTEE = 760, FINALE = 300;
-  var t0 = performance.now(), pct = 0, tFin = -1, depuis = 0, fin = null, a90 = false, L = 0, ecrit = -1;
-  var doux = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-  var sortie = function (x) { return 1 - Math.pow(1 - x, 3); };
-  /* (20/11) la longueur de la ligne se CALCULE (la règle CSS : clamp(54px,
-     4.4vw, 70px)) au lieu de se mesurer : la mesurer forçait, dès la
-     première image, toute la mise en page d'une page encore en chargement */
-  var longueur = function () { return Math.min(70, Math.max(54, innerWidth * 0.044)); };
-  L = longueur();                    // lue ICI, quand la page ne contient encore que l'intro
-  /* ensuite, la vraie largeur arrive d'elle-même après chaque mise en page
-     (ResizeObserver) : rien n'est jamais relu de force */
-  if (window.ResizeObserver) new ResizeObserver(function (es) { var w = es[0].contentRect.width; if (w > 0) L = w; }).observe(ligne);
-  else addEventListener('resize', function () { L = 0; });
-  function poser(p) {
-    if (!L) L = longueur();
-    trait.style.transform = 'scaleX(' + (p / 100).toFixed(4) + ')';
-    porteur.style.transform = 'translate3d(' + (L * p / 100).toFixed(2) + 'px, 0, 0) translateX(-50%)';
-    var n = Math.round(p);
-    if (n !== ecrit) { ecrit = n; chiffre.textContent = n + '%'; }
+  var scene = intro.querySelector('.intro__scene'), tb = intro.querySelector('.intro__tb');
+  var NOIR = [16, 16, 20], CREME = [252, 250, 235], OCRE = [193, 103, 0], BLANC = [255, 255, 255];
+  var MONTE0 = 80, MONTE = 620,        // TB blanc monte dans sa fente, sur le noir
+      A0 = 640, A = 720,               // noir → crème ; blanc → ocre
+      B0 = 1540, B = 720,              // crème → blanc ; ocre → noir
+      G0 = 360, G1 = 2260, GRAND = 2.15,   // il grandit tout du long : ×1 → ×2,15
+      ZOOM = 1050;                     // puis on entre dans le B
+  var CX = 44.665, CY = 45.29, HT = 90.58,
+      AX = 61, AY = 66.5;              // le cœur de la boucle basse du B (21 unités de marge)
+  var t0 = performance.now(), tFin = -1, sFin = 1, kFin = 1, fin = null, a90 = false, sVu = 1;
+  var W = innerWidth, H = innerHeight;
+  if (window.ResizeObserver) new ResizeObserver(function (es) { var r = es[0].contentRect; if (r.width > 0 && r.height > 0) { W = r.width; H = r.height; } }).observe(scene);
+  else addEventListener('resize', function () { W = innerWidth; H = innerHeight; });
+  function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+  function doux(x) { x = cl(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+  function sinus(x) { x = cl(x); return 0.5 - 0.5 * Math.cos(Math.PI * x); }
+  function expo(x) { x = cl(x); return x >= 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+  /* les fondus se font dans un espace de couleur PERÇU (Oklab) : la lumière
+     monte régulièrement ; et du noir au crème, une pointe de la teinte de
+     l'ocre au milieu (« chaud ») : la lumière se réchauffe, jamais un gris */
+  function lin(c) { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function nonlin(c) { c = c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055; return Math.max(0, Math.min(255, Math.round(c * 255))); }
+  function oklab(c) {
+    var r = lin(c[0]), g = lin(c[1]), b = lin(c[2]);
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b),
+        m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b),
+        q = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * q, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * q, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * q];
+  }
+  function srgb(L, A, B) {
+    var l = Math.pow(L + 0.3963377774 * A + 0.2158037573 * B, 3), m = Math.pow(L - 0.1055613458 * A - 0.0638541728 * B, 3), q = Math.pow(L - 0.0894841775 * A - 1.2914855480 * B, 3);
+    return 'rgb(' + nonlin(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * q) + ',' + nonlin(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * q) + ',' + nonlin(-0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * q) + ')';
+  }
+  NOIR = oklab(NOIR); CREME = oklab(CREME); OCRE = oklab(OCRE); BLANC = oklab(BLANC);
+  var CHAUD = 0.042, ha = Math.cos(68 * Math.PI / 180), hb = Math.sin(68 * Math.PI / 180);   // une teinte brune, entre l'ocre et le crème
+  function mele(c1, c2, k, chaud) {
+    var w = (chaud || 0) * Math.sin(Math.PI * k) * (1 - 0.6 * k);                    // chaude dans le sombre, neutre en montant
+    return srgb(c1[0] + (c2[0] - c1[0]) * k, c1[1] + (c2[1] - c1[1]) * k + ha * w, c1[2] + (c2[2] - c1[2]) * k + hb * w);
+  }
+  function h0() { return Math.min(45, Math.max(32, W * 0.0295)); }   // sa taille d'avant : clamp(32px, 2.95vw, 45px)
+  var fondEcrit = '', encreEcrite = '', yEcrit = -1;
+  function camera(k, cx, cy) {
+    var vw = W / k, vh = H / k;
+    scene.setAttribute('viewBox', (cx - vw / 2).toFixed(4) + ' ' + (cy - vh / 2).toFixed(4) + ' ' + vw.toFixed(4) + ' ' + vh.toFixed(4));
+  }
+  function couleurs(t) {
+    var a = doux((t - A0) / A), b = doux((t - B0) / B);
+    var fond = b > 0 ? mele(CREME, BLANC, b) : mele(NOIR, CREME, a, CHAUD);
+    var encre = b > 0 ? mele(OCRE, NOIR, b) : mele(BLANC, OCRE, a);
+    if (fond !== fondEcrit) { fondEcrit = fond; intro.style.backgroundColor = fond; }
+    if (encre !== encreEcrite) { encreEcrite = encre; scene.style.color = encre; }
+  }
+  function taille(t) {
+    if (t < G1) return 1 + (GRAND - 1) * sinus((t - G0) / (G1 - G0));
+    return GRAND + 0.22 * (1 - Math.exp(-(t - G1) / 2600));          // s'il faut attendre : jamais figé
   }
   function image(now) {
-    var t = now - t0 - DEPART;
+    var t = now - t0;
     if (tFin < 0) {
-      if (t <= 0) pct = 0;
-      else if (t < MONTEE) pct = 90 * doux(t / MONTEE);
-      else {
-        if (!a90) { a90 = true; intro.dispatchEvent(new Event('compte-90')); }
-        pct = 90 + 7 * (1 - Math.exp(-(t - MONTEE) / 1400));
-      }
+      var y = 96 * (1 - expo((t - MONTE0) / MONTE));
+      if (Math.abs(y - yEcrit) > 0.002) { yEcrit = y; tb.setAttribute('transform', 'translate(0 ' + y.toFixed(3) + ')'); }
+      couleurs(t);
+      sVu = taille(t);
+      camera(h0() * sVu / HT, CX, CY);
+      if (!a90 && t >= B0 + B) { a90 = true; intro.dispatchEvent(new Event('compte-90')); }
     } else {
-      var k = Math.min(1, (now - tFin) / FINALE);
-      pct = depuis + (100 - depuis) * sortie(k);
-      if (k >= 1) { poser(100); var f = fin; fin = null; if (f) f(); return; }
+      /* ON ENTRE DANS LE B : la caméra avance vers le cœur de la boucle basse,
+         ce point reste où il est à l'écran, tout le reste s'écarte autour —
+         jusqu'à ce que le blanc de la boucle soit tout l'écran */
+      var u = cl((now - tFin) / ZOOM);
+      var kEnd = Math.max(W, H) / 14;
+      var k = kFin * Math.pow(kEnd / kFin, u * u * (1.6 - 0.6 * u));
+      camera(k, AX - (AX - CX) * kFin / k, AY - (AY - CY) * kFin / k);
+      if (u >= 1) { var f = fin; fin = null; if (f) f(); return; }
     }
-    poser(pct);
     requestAnimationFrame(image);
   }
   window.__introCompte = {
-    debut: t0 + DEPART,
+    debut: t0 + 1000,
     a90: function () { return a90; },
-    /* le hero est prêt : le compte file à 100, puis on rappelle */
     finir: function (rappel) {
       if (tFin >= 0) return;
-      depuis = pct; tFin = performance.now(); fin = rappel;
+      if (!a90) { a90 = true; }
+      couleurs(1e9);
+      tFin = performance.now(); sFin = sVu; kFin = h0() * sFin / HT; fin = rappel;
     }
   };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { poser(100); window.__introCompte.finir = function (r) { if (r) r(); }; return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    tb.setAttribute('transform', 'translate(0 0)'); couleurs(1e9); camera(h0() * GRAND / HT, CX, CY);
+    a90 = true; window.__introCompte.finir = function (r) { if (r) r(); }; return;
+  }
+  camera(h0() / HT, CX, CY);
   requestAnimationFrame(image);
 })();
 </script>
