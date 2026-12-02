@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-O1w+2nthyn2Ss3u/yx9WIs8dFvcJlK/evaB0SUr47Fw=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-D4PL1QMH2MNL++PHMA6o4atm02xjXa9gGZ15e3Qkbd0=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-O1w+2nthyn2Ss3u/yx9WIs8dFvcJlK/evaB0SUr47Fw=' 'sha256-MCA/u91UkFvC8BuzvVGvVjSnFqsXgtJhMnVALRrkZzY=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-FYnLElc2GruoiD+/AGHuXaaNp0yS0MdNsx+bnviFQvo=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Studio Synapse — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Identité visuelle · Direction artistique — Studio Synapse est un collectif de quatre étudiants réuni autour de la création d’identités visuelles. J’ai…">
@@ -837,6 +837,9 @@ body.light {
 /* essai du 05/11, à la souris seulement : la phrase en italique, un rien plus
    espacée. L'italique de la Castillon s'arrête au Thin (100). */
 @media (hover: hover) and (pointer: fine) { .hero-phrase { font-style: italic; font-weight: 100; letter-spacing: 0.018em; max-width: none; } }
+/* (02/12, sa demande) au bureau, la phrase « un tout petit peu » plus grande, ~5 % :
+   avant clamp(2.6rem, 6.5vw, 6.1rem) */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) { .hero-phrase { font-size: clamp(2.6rem, 6.85vw, 6.4rem); } }
 .hero-phrase__ligne { display: block; }
 .hero-phrase__ligne > span { display: block; }
 .hero-phrase .mot { display: inline-block; transform-origin: 50% 62%; }
@@ -10006,7 +10009,7 @@ void main() {
      transition ne change pas. */
   float encreVue = encre;
 #ifdef CREUSE
-  encreVue *= 1.0 - smoother(0.04, 0.62, Rp);
+  encreVue *= 1.0 - 0.92 * smoother(0.04, 0.62, Rp);   // (sa demande) jamais tout à fait : la phrase reste là, à ~8 %
 #endif
   vec3 col = surface * mix(vec3(1.0), hero, encreVue);
 
