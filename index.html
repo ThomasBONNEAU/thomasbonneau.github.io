@@ -10,7 +10,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-lWL/27AfYLS+OKHMPy7YKOMo5yZWoByP4GCLgmI5iMs=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-3voTv2DToexW2FpjcZKWf6H+AcbEHA7im9MP1AVzeHg=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Thomas Bonneau — Directeur artistique et designer graphique à Angers</title>
 <meta name="description" content="Thomas Bonneau, directeur artistique et designer graphique à Angers : identités visuelles, packaging, édition, affiches et motion design.">
@@ -9927,7 +9927,7 @@ uniform vec2  uPropre;    // (26/11) de x à y, la photo devient exacte : 0,64 �
 #define DILUE 0.6
 #define NET 0.45
 ${LETTRES ? '#define LETTRES' : ''}
-${sourisFine.matches ? '#define CREUSE' : ''}
+${sourisFine.matches ? '#define CREUSE\n#define AFFLEURE' : ''}
 ${CHAMP_IO}
 
 float smoother(float a, float b, float x) {
@@ -10132,9 +10132,28 @@ void main() {
   /* un CONTOUR plutôt qu'une brume : la révélation monte plus vite derrière
      un bord plus défini — un entre-deux, pour que l'intérieur reste un
      dévoilement et non une fenêtre */
+#ifdef AFFLEURE
+  /* (03/12, sa demande, d'après sa capture : « que ça se rapproche ») LA
+     PHOTO AFFLEURE PAR SES FORMES. Ce qui est clair dans l'image (le livre,
+     son socle, la lumière du sol) monte le premier et part le dernier ; le
+     noir du studio ne vient qu'au cœur du geste. Et la traînée ne s'éteint
+     pas d'un bloc : elle se défait PAR MORCEAUX, selon une brume lisse
+     (deux échelles, jamais effilochée). */
+  float forme = smoothstep(0.06, 0.45, dot(textureLod(uProjectTexture, vUv, log2(max(10.0 * uDpr, 1.0))).rgb, vec3(0.2126, 0.7152, 0.0722)));
+  float ero   = vnoise(px / 95.0 + vec2(uTemps * 0.05, -uTemps * 0.04)) * 0.65 + vnoise(px / 38.0 - vec2(uTemps * 0.06, uTemps * 0.05) + 5.7) * 0.35;
+  float seuil = 0.5 * ero * (1.0 - 0.7 * forme) + 0.22 * (1.0 - forme);
+  Rp = smoother(seuil, seuil + 0.34, Rp);
+#else
+  const float forme = 1.0;
+#endif
   float Rp0 = Rp;
   Rp = mix(Rp, smoother(0.06, 0.5, Rp), NET);
-  float Rv = 1.0 - (1.0 - Rp) * (1.0 - G);
+  /* (03/12) ce qu'on VOIT de la photo : entier sur ses formes claires ; sur
+     le noir du studio, une ombre légère seulement — comme sa capture, où
+     le fond ne bouge pas et seuls les objets montent. Le bord (les
+     couleurs) suit toujours la traînée entière. */
+  float RpVu = min(Rp, mix(0.36, 1.0, forme));
+  float Rv = 1.0 - (1.0 - RpVu) * (1.0 - G);
   if (Rv < 0.003 && F.w < 0.004) {
     fragColor = vec4(mix(vec3(1.0), heroVu, encre), 1.0);
     return;
@@ -10215,7 +10234,7 @@ void main() {
      transition ne change pas. */
   float encreVue = encre;
 #ifdef CREUSE
-  encreVue *= 1.0 - 0.92 * smoother(0.04, 0.62, Rp);   // (sa demande) jamais tout à fait : la phrase reste là, à ~8 %
+  encreVue *= 1.0 - 0.92 * smoother(0.04, 0.62, Rp) * mix(0.25, 1.0, forme);   // (sa demande) jamais tout à fait : la phrase reste là, à ~8 % ; (03/12) sur le noir à peine voilé, elle reste
 #endif
   vec3 col = surface * mix(vec3(1.0), hero, encreVue);
 
@@ -10887,8 +10906,11 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
       const arret = performance.now() / 1000 - tEvt;
       const tenue = arret < TENUE ? 1 : Math.max(0, 1 - (arret - TENUE) / RELACHE);
       if (v > 0.15 || tenue > 0) {
-        d[6] = (v > 0.15 ? 0.026 - 0.01 * Math.min(v / 30, 1) : 0.017 * tenue * tenue) * dt60;
-        d[7] = (76 + Math.min(v, 40) * 0.4) * echelle;
+        /* (03/12, sa demande, à la souris) une TRAÎNÉE : plus large, et l'image
+           vient dès qu'on bouge (avant : elle affleurait à peine en mouvement) */
+        const ample = souris.matches;
+        d[6] = (v > 0.15 ? (ample ? 0.06 : 0.026) - 0.01 * Math.min(v / 30, 1) : 0.017 * tenue * tenue) * dt60;
+        d[7] = ((ample ? 124 : 76) + Math.min(v, 40) * 0.4) * echelle;
         /* la vapeur : large, faible, déposée par le point en retard */
         w[4] = (v > 0.15 ? 0.03 : 0.01 * tenue) * dt60;
         w[5] = 155 * echelle;
