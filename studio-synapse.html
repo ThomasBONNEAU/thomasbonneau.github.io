@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-O1w+2nthyn2Ss3u/yx9WIs8dFvcJlK/evaB0SUr47Fw=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-M8McYdwaOLt2spaLNHOgy+Bk6yPV3+BSHY1qWccI+is=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-O1w+2nthyn2Ss3u/yx9WIs8dFvcJlK/evaB0SUr47Fw=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-/OfkLVDmC99zzmy6N7zBz/Z1EOefNIno9tKo/W/axv8=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Studio Synapse — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Identité visuelle · Direction artistique — Studio Synapse est un collectif de quatre étudiants réuni autour de la création d’identités visuelles. J’ai…">
@@ -9988,7 +9988,13 @@ uniform vec2  uPropre;    // (26/11) de x à y, la photo devient exacte : 0,64 �
 #define DILUE 0.6
 #define NET 0.45
 ${LETTRES ? '#define LETTRES' : ''}
-${sourisFine.matches ? '#define CREUSE' : ''}   /* (03/12) AFFLEURE retiré à sa demande : « il faut que ça soit comme avant » (code dormant) */
+${sourisFine.matches ? '#define CREUSE\n#define VERRE' : ''}
+/* (03/12) AFFLEURE retiré à sa demande : « il faut que ça soit comme avant » (code dormant).
+   (03/12, soir) VERRE : le verre cannelé, à la souris (voir verre) */
+#define PERIODE 56.0
+#define MAG 2.1
+#define FLOU 15.0
+#define VOILE 0.72
 ${CHAMP_IO}
 
 float smoother(float a, float b, float x) {
@@ -10082,6 +10088,48 @@ vec3 aura(vec2 px, float k, vec3 teinteImage) {
   return m;
 }
 
+#ifdef VERRE
+/* (03/12, sa demande, d'après ses deux références) LE VERRE CANNELÉ. Plus
+   de blanc uni : la photo, derrière un verre strié — des cannelures
+   verticales régulières, chacune une petite lentille qui resserre l'image
+   (on la voit se répéter d'une cannelure à l'autre), floue, à peine irisée
+   à leurs bords ; un voile blanc pour que la phrase reste lisible. Sous le
+   curseur, le verre SE DISSOUT : les cannelures s'aplanissent, l'image se
+   « dézoome » et la mise au point revient — on voit l'intérieur.
+   k : la quantité de verre (1 : le verre entier ; 0 : la photo exacte) ;
+   kv : celle du voile (sous le curseur, il en reste un peu : le noir du
+   studio n'y est qu'un gris profond ; le défilement l'ôte tout à fait). */
+vec3 verre(vec2 uv, float k, float kv) {
+  if (k <= 0.002 && kv <= 0.002) return texture(uProjectTexture, uv).rgb;
+  float x  = uv.x * uRes.x;
+  float c  = (floor(x / PERIODE) + 0.5) * PERIODE;
+  float u  = (x - c) / PERIODE;                          // -0,5 → 0,5 dans la cannelure
+  float l  = u * (1.0 + 1.2 * u * u);                    // la lentille, un rien bombée
+  vec2  q  = vec2(mix(x, c + l * PERIODE * MAG, k) / uRes.x, uv.y);
+  /* le flou : plus large en travers des cannelures qu'en long, comme un vrai verre strié */
+  float r  = FLOU * k;
+  float lod = log2(max(r * uDpr / 3.0, 1.0));
+  vec3  s  = textureLod(uProjectTexture, q, lod).rgb;
+  for (int i = 0; i < 8; i++) {
+    float fi = float(i) + 0.5, a = fi * 2.39996;
+    s += textureLod(uProjectTexture, q + vec2(cos(a) * 1.5, sin(a) * 0.6) * sqrt(fi / 8.0) * r / uRes, lod).rgb;
+  }
+  s /= 9.0;
+  /* l'irisation : le rouge et le bleu réfractés un rien à part, vers les bords */
+  float d = u * k * 7.0 / uRes.x;
+  s.r = mix(s.r, textureLod(uProjectTexture, q + vec2(d, 0.0), lod).r, 0.7);
+  s.b = mix(s.b, textureLod(uProjectTexture, q - vec2(d, 0.0), lod).b, 0.7);
+  /* le voile, puis la lumière sur les cannelures : un reflet d'un côté, une ombre de l'autre */
+  s = mix(s, vec3(1.0), VOILE * kv);
+  s += k * 0.10 * smoothstep(0.26, 0.5, -u);
+  s *= 1.0 - k * 0.07 * smoothstep(0.32, 0.5, u);
+  return clamp(s, 0.0, 1.0);
+}
+#define FOND verre(vUv, 1.0, 1.0)
+#else
+#define FOND vec3(1.0)
+#endif
+
 #ifdef LETTRES
 /* (25/11, sa demande) LES LETTRES S'ÉCARTENT, PUIS S'ÉVAPORENT. La phrase,
    lettre par lettre (voir dessinerLettres), est déjà écartée dans uTexte,
@@ -10156,7 +10204,7 @@ void main() {
     m.z *= 2.0;
 #endif
     if (m.z < 0.0004 && m.w < 0.004) {
-      fragColor = vec4(mix(vec3(1.0), heroVu, encre), 1.0);
+      fragColor = vec4(FOND * mix(vec3(1.0), heroVu, encre), 1.0);
       return;
     }
   }
@@ -10170,7 +10218,7 @@ void main() {
   vec4  F  = lireChamp(uField, tc + vec2(ou.x, -ou.y) * onde / uRes);
   /* le blanc intact : la phrase seule */
   if (F.z < 0.0004 && F.w < 0.004 && G < 0.002) {
-    fragColor = vec4(mix(vec3(1.0), heroVu, encre), 1.0);
+    fragColor = vec4(FOND * mix(vec3(1.0), heroVu, encre), 1.0);
     return;
   }
 
@@ -10227,7 +10275,7 @@ void main() {
 #endif
   float Rv = 1.0 - (1.0 - RpVu) * (1.0 - G);
   if (Rv < 0.003 && F.w < 0.004) {
-    fragColor = vec4(mix(vec3(1.0), heroVu, encre), 1.0);
+    fragColor = vec4(FOND * mix(vec3(1.0), heroVu, encre), 1.0);
     return;
   }
   float g   = clamp(p / 0.84, 0.0, 1.0);                    // l'ampleur du défilement
@@ -10242,6 +10290,11 @@ void main() {
   /* L'IMAGE — jamais déplacée. Ce qui change, c'est la manière dont on la
      voit : nette au cœur, de plus en plus hors de la mise au point vers le
      blanc, et dissoute dans la lumière. */
+#ifdef VERRE
+  /* (03/12, soir) le verre se dissout là où l'on révèle (curseur, puis défilement) */
+  float visVoile = smoother(0.0, 0.96, 1.0 - (1.0 - 0.6 * RpVu) * (1.0 - G));
+  vec3 surface = verre(vUv, 1.0 - vis, 1.0 - visVoile);
+#else
   vec3 img = defocus(uProjectTexture, vUv, (1.0 - focus) * 24.0 * optique);
 #ifdef AFFLEURE
   /* (03/12) « enlève les couleurs » : sous le geste, une lumière BLANCHE ;
@@ -10304,6 +10357,7 @@ void main() {
     float dilue   = smoother(mix(0.16, 0.015, ampleur), 0.45, Rp0) * (1.0 - smoother(0.45, 0.85, Rp0));
     surface *= mix(vec3(1.0), mix(vec3(1.0), ciel, 0.5), clamp(aurore * dilue * rideau * DILUE, 0.0, 0.8));
   }
+#endif
 
   /* ── LA TYPOGRAPHIE — le point fixe ──────────────────────────────────────
      Au repos, les lettres ne bougent pas (elles ne s'écartent qu'au
