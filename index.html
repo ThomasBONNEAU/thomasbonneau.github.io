@@ -846,9 +846,10 @@ body.light {
    portent leur rang (--k) : 140 ms de l'un à l'autre. */
 /* au bureau, plus légère encore : l'axe prolongé descend sous 85 */
 @media (min-width: 901px) { .hero-phrase { font-weight: 58; } }
-/* essai du 05/11, à la souris seulement : la phrase en italique, un rien plus
-   espacée. L'italique de la Castillon s'arrête au Thin (100). */
-@media (hover: hover) and (pointer: fine) { .hero-phrase { font-style: italic; font-weight: 100; letter-spacing: 0.018em; max-width: none; } }
+/* la phrase en italique, un rien plus espacée (essai du 05/11 à la souris ;
+   (03/12, sa demande) AUSSI au téléphone). L'italique de la Castillon
+   s'arrête au Thin (100). */
+.hero-phrase { font-style: italic; font-weight: 100; letter-spacing: 0.018em; max-width: none; }
 /* (02/12, sa demande) au bureau, la phrase « un tout petit peu » plus grande, ~5 % :
    avant clamp(2.6rem, 6.5vw, 6.1rem) */
 @media (hover: hover) and (pointer: fine) and (min-width: 901px) { .hero-phrase { font-size: clamp(2.6rem, 6.85vw, 6.4rem); } }
