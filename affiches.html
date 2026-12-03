@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ie6JcHNXtrBkVNPJNyFwl8EV/WUq1zKa0LRRMYkn7ik=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-/OfkLVDmC99zzmy6N7zBz/Z1EOefNIno9tKo/W/axv8=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ie6JcHNXtrBkVNPJNyFwl8EV/WUq1zKa0LRRMYkn7ik=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-KtBlTQPCGfh/PW2fh9fHSS4n/j+mP/3X0hS5iEmdfh8=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Affiches — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Affiches · Composition — Affiche réalisée pour une exposition fictive en hommage à Jean Widmer, réinterprétant son travail dans un langage contemporain.…">
@@ -10089,43 +10089,20 @@ vec3 aura(vec2 px, float k, vec3 teinteImage) {
 }
 
 #ifdef VERRE
-/* (03/12, sa demande, d'après ses deux références) LE VERRE CANNELÉ. Plus
-   de blanc uni : la photo, derrière un verre strié — des cannelures
-   verticales régulières, chacune une petite lentille qui resserre l'image
-   (on la voit se répéter d'une cannelure à l'autre), floue, à peine irisée
-   à leurs bords ; un voile blanc pour que la phrase reste lisible. Sous le
-   curseur, le verre SE DISSOUT : les cannelures s'aplanissent, l'image se
-   « dézoome » et la mise au point revient — on voit l'intérieur.
-   k : la quantité de verre (1 : le verre entier ; 0 : la photo exacte) ;
-   kv : celle du voile (sous le curseur, il en reste un peu : le noir du
-   studio n'y est qu'un gris profond ; le défilement l'ôte tout à fait). */
-vec3 verre(vec2 uv, float k, float kv) {
-  if (k <= 0.002 && kv <= 0.002) return texture(uProjectTexture, uv).rgb;
-  float x  = uv.x * uRes.x;
-  float c  = (floor(x / PERIODE) + 0.5) * PERIODE;
-  float u  = (x - c) / PERIODE;                          // -0,5 → 0,5 dans la cannelure
-  float l  = u * (1.0 + 1.2 * u * u);                    // la lentille, un rien bombée
-  vec2  q  = vec2(mix(x, c + l * PERIODE * MAG, k) / uRes.x, uv.y);
-  /* le flou : plus large en travers des cannelures qu'en long, comme un vrai verre strié */
-  float r  = FLOU * k;
-  float lod = log2(max(r * uDpr / 3.0, 1.0));
-  vec3  s  = textureLod(uProjectTexture, q, lod).rgb;
-  for (int i = 0; i < 8; i++) {
-    float fi = float(i) + 0.5, a = fi * 2.39996;
-    s += textureLod(uProjectTexture, q + vec2(cos(a) * 1.5, sin(a) * 0.6) * sqrt(fi / 8.0) * r / uRes, lod).rgb;
-  }
-  s /= 9.0;
-  /* l'irisation : le rouge et le bleu réfractés un rien à part, vers les bords */
-  float d = u * k * 7.0 / uRes.x;
-  s.r = mix(s.r, textureLod(uProjectTexture, q + vec2(d, 0.0), lod).r, 0.7);
-  s.b = mix(s.b, textureLod(uProjectTexture, q - vec2(d, 0.0), lod).b, 0.7);
-  /* le voile, puis la lumière sur les cannelures : un reflet d'un côté, une ombre de l'autre */
-  s = mix(s, vec3(1.0), VOILE * kv);
-  s += k * 0.10 * smoothstep(0.26, 0.5, -u);
-  s *= 1.0 - k * 0.07 * smoothstep(0.32, 0.5, u);
-  return clamp(s, 0.0, 1.0);
+/* (03/12, sa demande) LE VERRE CANNELÉ, BLANC. « Il faut que ce soit blanc,
+   qu'on ne voie pas derrière ; juste dans le halo, on verrait l'intérieur. »
+   Tout l'écran est un verre strié blanc : des cannelures verticales,
+   chacune une petite lentille. On ne voit rien derrière — sauf dans le halo
+   du curseur, et on l'y voit À TRAVERS les cannelures : le halo lui-même
+   est réfracté (chaque cannelure en montre une tranche resserrée, en
+   pastille), la photo aussi, et ses bords s'irisent un rien (le rouge et
+   le bleu ne se réfractent pas tout à fait au même endroit). Au défilement,
+   le verre se retire avec le blanc : la transition reste ce qu'elle est. */
+/* le relief du verre sur le blanc : une ombre douce avant chaque joint, un fil au joint */
+float relief(float u) {
+  return 1.0 - 0.035 * smoothstep(0.22, 0.5, u) - 0.05 * smoothstep(0.44, 0.5, abs(u));
 }
-#define FOND verre(vUv, 1.0, 1.0)
+#define FOND vec3(mix(1.0, relief(ug), kG))
 #else
 #define FOND vec3(1.0)
 #endif
@@ -10189,17 +10166,26 @@ void main() {
      et calme. L'image, elle, n'est jamais déplacée. Au défilement, l'onde
      s'efface tout de suite : la transition reste ce qu'elle est. */
   float G  = membrane(px, p);
+#ifdef VERRE
+  float kG = 1.0 - smoother(0.0, 0.96, G);                // le verre se retire avec le blanc
+  float cg = (floor(px.x / PERIODE) + 0.5) * PERIODE;
+  float ug = (px.x - cg) / PERIODE;                        // -0,5 → 0,5 dans la cannelure
+  vec2  uvR = vec2(mix(px.x, cg + ug * (1.0 + 1.2 * ug * ug) * PERIODE * MAG, kG) / uRes.x, vUv.y);
+  vec2  tcR = vec2(uvR.x, 1.0 - uvR.y);
+#else
+  vec2  uvR = vUv, tcR = tc;
+#endif
   /* le blanc intact — rien dans le champ, ni ici ni à une onde de distance
      (l'onde peut aller chercher la matière jusqu'à ONDE px) : la phrase
      seule, sans calculer l'onde. C'est presque tout l'écran. */
   if (G < 0.002) {
     vec2  e  = vec2(ONDE, -ONDE) / uRes;
     vec2  e2 = e * 0.7071;
-    vec4  a  = max(max(texture(uField, tc), texture(uField, tc + vec2(e.x, 0.0))),
-                   max(texture(uField, tc - vec2(e.x, 0.0)), texture(uField, tc + vec2(0.0, e.y))));
-    vec4  b  = max(max(texture(uField, tc - vec2(0.0, e.y)), texture(uField, tc + e2)),
-                   max(texture(uField, tc - e2), texture(uField, tc + vec2(e2.x, -e2.y))));
-    vec4  m  = max(max(a, b), texture(uField, tc - vec2(e2.x, -e2.y)));
+    vec4  a  = max(max(texture(uField, tcR), texture(uField, tcR + vec2(e.x, 0.0))),
+                   max(texture(uField, tcR - vec2(e.x, 0.0)), texture(uField, tcR + vec2(0.0, e.y))));
+    vec4  b  = max(max(texture(uField, tcR - vec2(0.0, e.y)), texture(uField, tcR + e2)),
+                   max(texture(uField, tcR - e2), texture(uField, tcR + vec2(e2.x, -e2.y))));
+    vec4  m  = max(max(a, b), texture(uField, tcR - vec2(e2.x, -e2.y)));
 #ifdef PACK
     m.z *= 2.0;
 #endif
@@ -10215,7 +10201,7 @@ void main() {
                    - vnoise(px / 185.0 - vec2(uTemps * 0.07, uTemps * 0.08) + 3.3),
                      vnoise(px / 150.0 + vec2(-uTemps * 0.08, uTemps * 0.07) + 7.1)
                    - vnoise(px / 185.0 + vec2(uTemps * 0.06, -uTemps * 0.09) + 9.4));
-  vec4  F  = lireChamp(uField, tc + vec2(ou.x, -ou.y) * onde / uRes);
+  vec4  F  = lireChamp(uField, tcR + vec2(ou.x, -ou.y) * onde / uRes);
   /* le blanc intact : la phrase seule */
   if (F.z < 0.0004 && F.w < 0.004 && G < 0.002) {
     fragColor = vec4(FOND * mix(vec3(1.0), heroVu, encre), 1.0);
@@ -10258,7 +10244,11 @@ void main() {
   const float net = 0.12;
 #else
   const float forme = 1.0;
+#ifdef VERRE
+  const float net = 0.7;            // (03/12) des pastilles plus franches derrière le verre
+#else
   const float net = NET;
+#endif
 #endif
   float Rp0 = Rp;
   Rp = mix(Rp, smoother(0.06, 0.5, Rp), net);
@@ -10291,9 +10281,21 @@ void main() {
      voit : nette au cœur, de plus en plus hors de la mise au point vers le
      blanc, et dissoute dans la lumière. */
 #ifdef VERRE
-  /* (03/12, soir) le verre se dissout là où l'on révèle (curseur, puis défilement) */
-  float visVoile = smoother(0.0, 0.96, 1.0 - (1.0 - 0.6 * RpVu) * (1.0 - G));
-  vec3 surface = verre(vUv, 1.0 - vis, 1.0 - visVoile);
+  /* dans le halo, la photo À TRAVERS le verre : nette au cœur, à peine
+     floue vers le blanc ; ses bords irisés — le halo lu un rien à côté pour
+     le rouge et pour le bleu, de plus en plus vers les joints */
+  vec3  img = defocus(uProjectTexture, uvR, max((1.0 - focus) * 9.0, 0.8));   // jamais de bascule net/flou : pas de contour
+  float dsp = (1.5 + 9.0 * abs(ug)) * kG / uRes.x;
+  float atten = 1.0 - smoother(0.0, 0.10, p);
+  float zR = lireChamp(uField, tcR + vec2(dsp + ou.x * onde / uRes.x, -ou.y * onde / uRes.y)).z * atten;
+  float zB = lireChamp(uField, tcR + vec2(-dsp + ou.x * onde / uRes.x, -ou.y * onde / uRes.y)).z * atten;
+  float rR = 1.0 - exp(-4.4 * zR), rB = 1.0 - exp(-4.4 * zB);
+  rR = mix(rR, smoother(0.06, 0.5, rR), net); rB = mix(rB, smoother(0.06, 0.5, rB), net);
+  vec3  visC = vec3(smoother(0.0, 0.96, 1.0 - (1.0 - rR) * (1.0 - G)), vis, smoother(0.0, 0.96, 1.0 - (1.0 - rB) * (1.0 - G)));
+  float lumV  = dot(img, vec3(0.2126, 0.7152, 0.0722));
+  float ombre = mix(mix(0.80, 1.0, smoothstep(0.04, 0.5, lumV)), 1.0, smoother(0.30, 0.75, p));
+  vec3  surface = mix(vec3(1.0), img, visC * ombre);
+  surface *= mix(1.0, relief(ug), kG);
 #else
   vec3 img = defocus(uProjectTexture, vUv, (1.0 - focus) * 24.0 * optique);
 #ifdef AFFLEURE
