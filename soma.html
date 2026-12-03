@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mbE0KwyKEVYwbPNzvXOf0Jvpae1mRplvWQAeB15r/F4=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-G9rKD1XaOvLaNdm7EJsx5koQjeHpIolq5L/gTbsUsvQ=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mbE0KwyKEVYwbPNzvXOf0Jvpae1mRplvWQAeB15r/F4=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-nCIpdJKa+wpXvdtVfpq9If0+JIZJyzFZAFmxnioVSig=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Soma — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Identité visuelle — Pour sa deuxième édition, Soma met à l’honneur le spectacle vivant, réunissant musique et performances artistiques autour d’une…">
@@ -1961,30 +1961,18 @@ footer.filet-anime.sans-anim::before { transition: none !important; }
   display: block;
 }
 
-/* (03/12) « tampon: » — le coup de tampon (voir tamponner) ; souris seulement */
+/* (03/12) « tampon: » — l'encre du tampon (voir tamponner) ; souris seulement.
+   2e version, sa demande : « beaucoup plus doux… de l'encre… un peu de bavure » */
 .tampon-cadre { position: relative; }
-.tampon-fond, .tampon-encre { position: absolute; inset: 0; pointer-events: none; }
+.tampon-voile, .tampon-fond { position: absolute; inset: 0; pointer-events: none; }
 .tampon-fond { background: rgb(104, 13, 0); }
-.proj-panel-gallery-row.solo img.tampon-encre { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; opacity: 0; }
-.tampon-cadre.frappe { animation: tampon-choc 900ms linear 1 both; }
-.tampon-cadre.frappe .tampon-encre { animation: tampon-frappe 1100ms linear 1 both; will-change: transform, opacity, filter; }
-.tampon-cadre.tamponne .tampon-fond, .tampon-cadre.tamponne .tampon-encre { display: none; }
-.tampon-cadre.tamponne { animation: none; }
-/* il descend : grand, flou, penché, de plus en plus vite (0 → 230 ms) ; il
-   frappe : l'encre d'un coup ; il s'écrase un rien, rebondit, se pose */
-@keyframes tampon-frappe {
-  0%   { opacity: 0;    transform: scale(1.55) rotate(-5deg); filter: blur(10px); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); }
-  21%  { opacity: 1;    transform: scale(1) rotate(0deg);     filter: blur(0);    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  29%  { opacity: 1;    transform: scale(0.982);              filter: blur(0);    animation-timing-function: cubic-bezier(0.35, 0, 0.3, 1); }
-  48%  { opacity: 1;    transform: scale(1.006); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
-  100% { opacity: 1;    transform: scale(1);     filter: blur(0); }
-}
-/* la case s'enfonce à peine sous le coup, puis revient */
-@keyframes tampon-choc {
-  0%, 24% { transform: none; animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
-  31%     { transform: scale(0.993); animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1); }
-  60%, 100% { transform: none; }
-}
+/* l'emprise de l'encre dans la photo (2880×1620 : x 720–2160, y 340–1280),
+   rapportée à la case 2:1 où la photo est en « cover » */
+.tampon-zone { position: absolute; left: 25%; top: 17.361%; width: 50%; height: 65.278%; transform-origin: 50% 52%; }
+.tampon-encres { position: absolute; inset: 0; isolation: isolate; }
+.proj-panel-gallery-row.solo .tampon-zone img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: fill; opacity: 0; }
+.tampon-part { mix-blend-mode: plus-lighter; -webkit-mask-size: 100% 500%; mask-size: 100% 500%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.tampon-cadre.tamponne .tampon-voile { display: none; }
 
 /* mise en page « Violaine & Jérémy » : 2 images même hauteur, marges latérales + gouttière centrale égales */
 .proj-panel-gallery-row.duo.vj { padding: 0 1.4rem; gap: 1.4rem; }
@@ -5852,45 +5840,56 @@ function addSolo(src) {
 }
 
 /* (03/12, sa demande) « tampon: » — Malbec, la 13e photo : le tampon rouge
-   APPARAÎT COMME UN COUP DE TAMPON. Sa photo n'a que deux couleurs : le
-   bordeaux uni et l'encre ; le tampon seul en a été tiré (web/…-tampon.webp,
-   même cadre, recomposé à moins d'un niveau près). Dans la case : la photo,
-   recouverte d'abord du bordeaux uni ; quand elle est bien à l'écran, le
-   tampon descend — grand, flou, penché, il accélère —, frappe (l'encre se
-   pose d'un coup, la case s'enfonce à peine), rebondit un rien, se pose. Puis
-   les calques s'effacent : il reste SA photo, exacte. Une fois par ouverture
-   du volet. Souris seulement (au téléphone, la photo telle quelle). */
+   apparaît comme un COUP DE TAMPON. 2e version (« beaucoup plus doux… de
+   l'encre… un peu de bavure… mieux exécuté ») : plus de chute ni de choc.
+   L'encre se DÉPOSE : par plaques inégales — là où le tampon appuie le plus,
+   le centre d'abord —, avec le grain du papier ; elle BOIT un peu autour des
+   traits (la bavure, plus forte là où il a appuyé) ; le tampon se pose d'un
+   rien ; puis tout sèche en fondu sur SA photo, exacte, dessous.
+   Calques tirés de sa photo (web/…-encre, -bave, -arrivee : 5 masques
+   d'arrivée qui s'additionnent exactement à 1, mode plus-lighter) ; rien
+   que de l'opacité et de la transformation : tout est composé hors du fil
+   de la page. Une fois par ouverture du volet. Souris seulement (au
+   téléphone, la photo telle quelle). */
 function tamponner(row, img) {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) { row.appendChild(img); return; }
-  const src = img.dataset.web || img.getAttribute('src') || '';
-  const cadre = document.createElement('div');
-  cadre.className = 'tampon-cadre';
-  const fond = document.createElement('div');
-  fond.className = 'tampon-fond';
-  const encre = document.createElement('img');
-  encre.className = 'tampon-encre';
-  encre.alt = ''; encre.setAttribute('aria-hidden', 'true'); encre.decoding = 'async';
-  encre.src = src.replace(/\.webp$/, '-tampon.webp');
-  cadre.append(img, fond, encre);
+  const base = (img.dataset.web || img.getAttribute('src') || '').replace(/\.webp$/, '');
+  const el = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
+  const image = (cls, src) => { const i = el('img', cls); i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.decoding = 'async'; i.src = src; return i; };
+  const cadre = el('div', 'tampon-cadre'), voile = el('div', 'tampon-voile'), zone = el('div', 'tampon-zone'), encres = el('div', 'tampon-encres');
+  const bave = image('tampon-bave', base + '-bave.webp');
+  const masque = 'url("' + base + '-arrivee.webp")';
+  const parts = [0, 1, 2, 3, 4].map(k => {
+    const i = image('tampon-part', base + '-encre.webp');
+    i.style.webkitMaskImage = i.style.maskImage = masque;
+    i.style.webkitMaskPosition = i.style.maskPosition = '0 ' + (k * 25) + '%';
+    encres.appendChild(i);
+    return i;
+  });
+  zone.append(bave, encres);
+  voile.append(el('div', 'tampon-fond'), zone);
+  cadre.append(img, voile);
   row.appendChild(cadre);
+  const m = new Image(); m.src = base + '-arrivee.webp';
+  const pret = Promise.all([parts[0], bave, m].map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {})));
   let fait = false;
-  const frapper = () => {
+  const deposer = () => {
     if (fait) return; fait = true;
-    cadre.classList.add('frappe');
-    encre.addEventListener('animationend', e => {
-      if (e.animationName !== 'tampon-frappe') return;
-      /* les calques s'effacent en fondu sur SA photo, identique dessous :
-         aucune bascule visible, même au bord des lettres */
-      const f = { duration: 320, easing: 'ease-out', fill: 'forwards' };
-      fond.animate([{ opacity: 1 }, { opacity: 0 }], f);
-      encre.animate([{ opacity: 1 }, { opacity: 0 }], f).onfinish = () => cadre.classList.add('tamponne');   // il reste sa photo
-    });
+    const f = (d, ms, e) => ({ delay: d, duration: ms, easing: e, fill: 'both' });
+    /* l'encre arrive par plaques : chaque masque à son tour, en se chevauchant */
+    [0, 170, 340, 530, 760].forEach((d, k) => parts[k].animate([{ opacity: 0 }, { opacity: 1 }], f(d, 480, 'cubic-bezier(0.45, 0, 0.55, 1)')));
+    /* le papier boit l'encre */
+    bave.animate([{ opacity: 0 }, { opacity: 0.55 }], f(120, 900, 'cubic-bezier(0.33, 1, 0.68, 1)'));
+    /* le tampon se pose : un rien, sans rebond */
+    zone.animate([{ transform: 'scale(1.012)' }, { transform: 'none' }], f(0, 1300, 'cubic-bezier(0.22, 1, 0.36, 1)'));
+    /* elle sèche : fondu sur sa photo */
+    voile.animate([{ opacity: 1 }, { opacity: 0 }], f(1900, 650, 'cubic-bezier(0.45, 0, 0.55, 1)'))
+      .onfinish = () => cadre.classList.add('tamponne');
   };
-  const pret = (encre.decode ? encre.decode() : Promise.resolve()).catch(() => {});
   const obs = new IntersectionObserver(es => es.forEach(en => {
     if (!en.isIntersecting || fait) return;
     obs.disconnect();
-    pret.then(() => setTimeout(frapper, 260));
+    pret.then(() => setTimeout(deposer, 260));
   }), { threshold: 0.6 });
   obs.observe(cadre);
 }
@@ -10206,18 +10205,29 @@ void main() {
      (deux échelles, jamais effilochée). */
   float forme = smoothstep(0.06, 0.45, dot(textureLod(uProjectTexture, vUv, log2(max(10.0 * uDpr, 1.0))).rgb, vec3(0.2126, 0.7152, 0.0722)));
   float ero   = vnoise(px / 95.0 + vec2(uTemps * 0.05, -uTemps * 0.04)) * 0.65 + vnoise(px / 38.0 - vec2(uTemps * 0.06, uTemps * 0.05) + 5.7) * 0.35;
-  float seuil = 0.5 * ero * (1.0 - 0.7 * forme) + 0.22 * (1.0 - forme);
-  Rp = smoother(seuil, seuil + 0.34, Rp);
+  /* (03/12, 2e passe : « plus petit, un peu diffus, très harmonieux, très
+     mystérieux ; enlève les couleurs ») des seuils plus doux, un bord qui
+     reste une brume : la photo se devine avant de se montrer */
+  float seuil = 0.3 * ero * (1.0 - 0.7 * forme) + 0.16 * (1.0 - forme);
+  Rp = smoother(seuil, seuil + 0.62, Rp);
+  const float net = 0.12;
 #else
   const float forme = 1.0;
+  const float net = NET;
 #endif
   float Rp0 = Rp;
-  Rp = mix(Rp, smoother(0.06, 0.5, Rp), NET);
+  Rp = mix(Rp, smoother(0.06, 0.5, Rp), net);
   /* (03/12) ce qu'on VOIT de la photo : entier sur ses formes claires ; sur
      le noir du studio, une ombre légère seulement — comme sa capture, où
      le fond ne bouge pas et seuls les objets montent. Le bord (les
      couleurs) suit toujours la traînée entière. */
-  float RpVu = min(Rp, mix(0.36, 1.0, forme));
+#ifdef AFFLEURE
+  /* (03/12, 2e passe) sur le noir, plus jamais une tache plate à bord net :
+     une ombre qui suit la traînée en dégradé et respire avec la brume */
+  float RpVu = Rp * mix(mix(0.10, 0.30, ero), 1.0, forme);
+#else
+  float RpVu = min(Rp, mix(0.3, 1.0, forme));
+#endif
   float Rv = 1.0 - (1.0 - RpVu) * (1.0 - G);
   if (Rv < 0.003 && F.w < 0.004) {
     fragColor = vec4(mix(vec3(1.0), heroVu, encre), 1.0);
@@ -10236,7 +10246,13 @@ void main() {
      voit : nette au cœur, de plus en plus hors de la mise au point vers le
      blanc, et dissoute dans la lumière. */
   vec3 img = defocus(uProjectTexture, vUv, (1.0 - focus) * 24.0 * optique);
+#ifdef AFFLEURE
+  /* (03/12) « enlève les couleurs » : sous le geste, une lumière BLANCHE ;
+     la teinte froide revient avec le défilement (la transition ne change pas) */
+  img = lumiere(img, 1.0 + 8.0 * pow(1.0 - vis, 1.2) * optique, lilas, optique * smoother(0.0, 0.10, p));
+#else
   img = lumiere(img, 1.0 + 8.0 * pow(1.0 - vis, 1.2) * optique, lilas, optique);
+#endif
   /* tant que le blanc domine, le noir du studio n'est qu'une ombre :
      la phrase reste lisible par-dessus ; au défilement, l'image retrouve
      toute sa profondeur */
@@ -10259,6 +10275,9 @@ void main() {
   /* la vapeur : pleine pendant l'intro (c'est elle, la présence derrière le
      monogramme et la phrase) ; discrète ensuite, sous le geste */
   float autour  = (bordOuv * 1.15 * morcele + F.w * mix(1.9, 0.5, uEncre) * (1.0 - vis)) * (1.0 - g) * fin;
+#ifdef AFFLEURE
+  autour *= 1.0 - uEncre;          // (03/12) plus aucune couleur autour du geste ; la présence de l'intro garde la sienne
+#endif
   if (autour > 0.003) surface *= aura(px, autour, teinte);
 
   /* L'AURORE — par moments, le bord de l'ouverture s'allume : une lumière
@@ -10271,6 +10290,9 @@ void main() {
   float cl      = brume(px / 220.0 + vec2(uTemps * 0.03, uTemps * 0.02) + 21.0);
   float vient   = smoothstep(0.25, 0.8, 0.5 + 0.5 * sin(uTemps * 0.33 + cl * 4.0));
   float aurore  = vient * (1.0 - 0.6 * objet) * (1.0 - g) * fin;
+#ifdef AFFLEURE
+  aurore = 0.0;                    // (03/12) « enlève les couleurs »
+#endif
   if (aurore > 0.003) {
     float rideau = 0.6 + 0.4 * vnoise(vec2(px.x / 22.0 + uTemps * 0.35, px.y / 240.0 - uTemps * 0.05));
     float h = clamp(cl * 1.6 - 0.3, 0.0, 1.0);                      // vert → cyan → violet
@@ -10974,8 +10996,8 @@ void main() { o = vec4(1.0 - texture(uPlanche, vT).r); }`;
         /* (03/12, sa demande, à la souris) une TRAÎNÉE : plus large, et l'image
            vient dès qu'on bouge (avant : elle affleurait à peine en mouvement) */
         const ample = souris.matches;
-        d[6] = (v > 0.15 ? (ample ? 0.06 : 0.026) - 0.01 * Math.min(v / 30, 1) : 0.017 * tenue * tenue) * dt60;
-        d[7] = ((ample ? 124 : 76) + Math.min(v, 40) * 0.4) * echelle;
+        d[6] = (v > 0.15 ? (ample ? 0.042 : 0.026) - 0.01 * Math.min(v / 30, 1) : 0.017 * tenue * tenue) * dt60;
+        d[7] = ((ample ? 98 : 76) + Math.min(v, 40) * 0.4) * echelle;   // (03/12, 2e passe) « plus petit » : entre l'ancien (76) et le grand (124)
         /* la vapeur : large, faible, déposée par le point en retard */
         w[4] = (v > 0.15 ? 0.03 : 0.01 * tenue) * dt60;
         w[5] = 155 * echelle;
