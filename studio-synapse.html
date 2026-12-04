@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-O1w+2nthyn2Ss3u/yx9WIs8dFvcJlK/evaB0SUr47Fw=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-s4tC3RXTdRjI9wY/6W5db87uGVVTq8Hia6dXfN2H1Mg=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-O1w+2nthyn2Ss3u/yx9WIs8dFvcJlK/evaB0SUr47Fw=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-KfDvR9zONOXG6uM6nk3ixNrGvHkuu2bDXfXZvvzH1vI=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Studio Synapse — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Identité visuelle · Direction artistique — Studio Synapse est un collectif de quatre étudiants réuni autour de la création d’identités visuelles. J’ai…">
@@ -10173,7 +10173,7 @@ void main() {
      quand ça se déploie, en deux temps, et la couleur autour ») le verre ne
      vit plus qu'AU DÉFILEMENT : au repos et sous le curseur, le hero d'avant */
   float sV = smoother(0.0, 0.05, p);
-  float kG = sV * (1.0 - smoother(0.0, 0.96, G));         // le verre se retire avec le blanc
+  float kG = 0.0;   // (03/12, sa demande : « supprime les lignes, c'est pas beau ») plus de cannelures, ni fils ni réfraction ; avant : sV * (1.0 - smoother(0.0, 0.96, G))
   float cg = (floor(px.x / PERIODE) + 0.5) * PERIODE;
   float ug = (px.x - cg) / PERIODE;                        // -0,5 → 0,5 dans la cannelure
   vec2  uvR = vec2(mix(px.x, cg + ug * (1.0 + 1.2 * ug * ug) * PERIODE * MAG, kG) / uRes.x, vUv.y);
