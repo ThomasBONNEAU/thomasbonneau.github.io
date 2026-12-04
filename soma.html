@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mbE0KwyKEVYwbPNzvXOf0Jvpae1mRplvWQAeB15r/F4=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-KfDvR9zONOXG6uM6nk3ixNrGvHkuu2bDXfXZvvzH1vI=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mbE0KwyKEVYwbPNzvXOf0Jvpae1mRplvWQAeB15r/F4=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-070sMS+9FBCjTQlZqSML6ChdWm/4qimctkrH9da88RE=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Soma — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Identité visuelle — Pour sa deuxième édition, Soma met à l’honneur le spectacle vivant, réunissant musique et performances artistiques autour d’une…">
@@ -5877,13 +5877,14 @@ function tamponner(row, img) {
     if (fait) return; fait = true;
     const f = (d, ms, e) => ({ delay: d, duration: ms, easing: e, fill: 'both' });
     /* l'encre arrive par plaques : chaque masque à son tour, en se chevauchant */
-    [0, 170, 340, 530, 760].forEach((d, k) => parts[k].animate([{ opacity: 0 }, { opacity: 1 }], f(d, 480, 'cubic-bezier(0.45, 0, 0.55, 1)')));
+    /* (04/12, sa demande : « un petit peu plus délicat et un petit peu plus long ») */
+    [0, 300, 620, 960, 1320].forEach((d, k) => parts[k].animate([{ opacity: 0 }, { opacity: 1 }], f(d, 820, 'cubic-bezier(0.37, 0, 0.63, 1)')));
     /* le papier boit l'encre */
-    bave.animate([{ opacity: 0 }, { opacity: 0.55 }], f(120, 900, 'cubic-bezier(0.33, 1, 0.68, 1)'));
+    bave.animate([{ opacity: 0 }, { opacity: 0.42 }], f(220, 1600, 'cubic-bezier(0.33, 1, 0.68, 1)'));
     /* le tampon se pose : un rien, sans rebond */
-    zone.animate([{ transform: 'scale(1.012)' }, { transform: 'none' }], f(0, 1300, 'cubic-bezier(0.22, 1, 0.36, 1)'));
+    zone.animate([{ transform: 'scale(1.006)' }, { transform: 'none' }], f(0, 2200, 'cubic-bezier(0.22, 1, 0.36, 1)'));
     /* elle sèche : fondu sur sa photo */
-    voile.animate([{ opacity: 1 }, { opacity: 0 }], f(1900, 650, 'cubic-bezier(0.45, 0, 0.55, 1)'))
+    voile.animate([{ opacity: 1 }, { opacity: 0 }], f(2900, 1000, 'cubic-bezier(0.45, 0, 0.55, 1)'))
       .onfinish = () => cadre.classList.add('tamponne');
   };
   const obs = new IntersectionObserver(es => es.forEach(en => {
