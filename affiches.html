@@ -11,7 +11,7 @@
 <link rel="preload" href="/web/polices/castillon-normal-3f36f1b684.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-normal-u-00e7-1680bb6704.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/web/polices/castillon-italic-42c3b4eee5.woff2" as="font" type="font/woff2" crossorigin>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ie6JcHNXtrBkVNPJNyFwl8EV/WUq1zKa0LRRMYkn7ik=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-254w8TQehFbatVaA5hDAdZ7kZPsXB3rVPvFQgAMT7Lg=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ie6JcHNXtrBkVNPJNyFwl8EV/WUq1zKa0LRRMYkn7ik=' 'sha256-0w76tkaEetx8/FoZnrYzppn/hfR8xFTAEjfwl0molCk=' 'sha256-bvbsP9YbWSNtzZS8uERwbZnPzT5kVHKrR/APigfKrrc=' 'sha256-s4kQhEHi+rFEKcFXreJ4gFoQd5/fD2fFgWfCEVopOXU=' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Affiches — Thomas Bonneau, directeur artistique à Angers</title>
 <meta name="description" content="Affiches · Composition — Affiche réalisée pour une exposition fictive en hommage à Jean Widmer, réinterprétant son travail dans un langage contemporain.…">
@@ -1970,6 +1970,11 @@ footer.filet-anime.sans-anim::before { transition: none !important; }
 .proj-panel-gallery-row.solo .tampon-zone img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: fill; opacity: 0; }
 .tampon-part { mix-blend-mode: plus-lighter; -webkit-mask-size: 100% 500%; mask-size: 100% 500%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 .tampon-cadre.tamponne .tampon-voile { display: none; }
+/* (04/12) « aquarelle: » — le logo qui germe (voir aquareller) ; souris seulement.
+   Zone : x 760–2120, y 520–1100 de la photo 2880×1620, rapportée à la case 2:1 en « cover » */
+.aquarelle-zone { position: absolute; left: 26.3889%; top: 29.8611%; width: 47.2222%; height: 40.2778%; transform-origin: 8% 50%; isolation: isolate; }
+.proj-panel-gallery-row.solo .aquarelle-zone img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: fill; opacity: 0; }
+.aquarelle-part { mix-blend-mode: plus-lighter; -webkit-mask-size: 100% 1600%; mask-size: 100% 1600%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
 
 /* mise en page « Violaine & Jérémy » : 2 images même hauteur, marges latérales + gouttière centrale égales */
 .proj-panel-gallery-row.duo.vj { padding: 0 1.4rem; gap: 1.4rem; }
@@ -4214,7 +4219,7 @@ body.zone-fondu .site-frame__bl, body.zone-fondu .site-frame__br {
         </div>
       </div>
     </div>
-    <div class="stack-card" data-bg="#E8D8BE" data-fg="#9E2B25" data-num="02" data-title="Malbec" data-lum="59586061636669727272747777757580848890919190888685868791939392875961646769717070747676747578838789909088878788888688919393918887626770707069727475757376818689908988858587908986889192939187848369716867697374737173798388898987858385889189868891939392878380837068676973737170748186898686899191909091898686919292908685848688686870717069727783878889939595939293949486869092929089898584848469707068687378848888898993959491919494938689929292919186818183887068666974808587888888899193766865929493909292929290858181828792676669758185868787888888928851292462939492929392898683818488868564697681848586868787878592928440245691939292918885848288919086866775808284858686878683829293947341779594918886878682859188807982747981828485858684828184939493908094949486858887828390887975838476788081828484828080848993949393929494948688878181888880757988876265707983858686858988919394858284899594908578808790857881898989494650729394919290939087929288868889939384787787919086879292898847434352919595939192918890898889898684907778859193919294928990893531355887908988918790918785899092888793919190888886868686868686717071757979797877757269848484858585858594725152617676809191908890909191919192929292929292929292929393839291687986949293949495958889899090909191919192929292939393939494939394949393939392919191" data-cat="Packaging · Direction artistique" data-desc="Malbec Coffee est un torréfacteur premium basé à Valanjou, porté par une recherche de qualité et une sélection exigeante de ses cafés. Son identité puise dans l’histoire de son fondateur, marquée dès l’enfance par les voyages et les rencontres, jusqu’aux producteurs avec lesquels il travaille aujourd’hui. Pensé comme un carnet de voyage, l’univers mêle photographie, iconographie et aquarelle pour raconter les territoires, les fermiers et les émotions qui accompagnent chaque café. Sur les packagings, les couleurs et les illustrations évoquent les pays d’origine et les notes propres à chaque référence, comme autant de souvenirs rapportés d’une rencontre." data-tags="Packaging, Direction artistique, Illustration, Identité visuelle" data-centre="Malbec Coffee s’engage dans le commerce équitable et fait importer ses grains de café par voilier. Celui-ci devient alors un emblème de l’identité, pensé comme un voyageur parcourant le monde à la rencontre des différentes cultures du café." data-imgs="web/proj-malbec.webp,v:web/proj-malbec-p10037222.webp,web/proj-malbec-grain.webp,proj-malbec-motion-packaging.mp4,web/proj-malbec-p1003677.webp,v:web/proj-malbec-contre-etiquette.webp,web/proj-malbec-sans-titre-3.webp,v:web/8f9ea888-2b4b-43cf-8a4b-65d717b0157a.webp,web/Mockup_CARTE2.webp,s:web/proj-malbec-logo.webp,v:x12:web/Mockup_CARTE1.webp,web/cerrado-coffee-experience_52515742777_o.webp,s:tampon:web/proj-malbec-logo2.webp,v:web/proj-malbec-mockup.webp,web/proj-malbec-plan-de-travail-1.webp,s:web/proj-malbec-livret2.webp,c:,v:web/proj-malbec-voilier.webp,y60:web/5d853d55-c22b-46bf-a6e1-a7a876294433.webp,s:z108:x0:y40:web/proj-malbec-p1.webp,web/cerrado-coffee-experience_52515742542_o.webp,anim-siteweb-malbec-axe-3.mp4">
+    <div class="stack-card" data-bg="#E8D8BE" data-fg="#9E2B25" data-num="02" data-title="Malbec" data-lum="59586061636669727272747777757580848890919190888685868791939392875961646769717070747676747578838789909088878788888688919393918887626770707069727475757376818689908988858587908986889192939187848369716867697374737173798388898987858385889189868891939392878380837068676973737170748186898686899191909091898686919292908685848688686870717069727783878889939595939293949486869092929089898584848469707068687378848888898993959491919494938689929292919186818183887068666974808587888888899193766865929493909292929290858181828792676669758185868787888888928851292462939492929392898683818488868564697681848586868787878592928440245691939292918885848288919086866775808284858686878683829293947341779594918886878682859188807982747981828485858684828184939493908094949486858887828390887975838476788081828484828080848993949393929494948688878181888880757988876265707983858686858988919394858284899594908578808790857881898989494650729394919290939087929288868889939384787787919086879292898847434352919595939192918890898889898684907778859193919294928990893531355887908988918790918785899092888793919190888886868686868686717071757979797877757269848484858585858594725152617676809191908890909191919192929292929292929292929393839291687986949293949495958889899090909191919192929292939393939494939394949393939392919191" data-cat="Packaging · Direction artistique" data-desc="Malbec Coffee est un torréfacteur premium basé à Valanjou, porté par une recherche de qualité et une sélection exigeante de ses cafés. Son identité puise dans l’histoire de son fondateur, marquée dès l’enfance par les voyages et les rencontres, jusqu’aux producteurs avec lesquels il travaille aujourd’hui. Pensé comme un carnet de voyage, l’univers mêle photographie, iconographie et aquarelle pour raconter les territoires, les fermiers et les émotions qui accompagnent chaque café. Sur les packagings, les couleurs et les illustrations évoquent les pays d’origine et les notes propres à chaque référence, comme autant de souvenirs rapportés d’une rencontre." data-tags="Packaging, Direction artistique, Illustration, Identité visuelle" data-centre="Malbec Coffee s’engage dans le commerce équitable et fait importer ses grains de café par voilier. Celui-ci devient alors un emblème de l’identité, pensé comme un voyageur parcourant le monde à la rencontre des différentes cultures du café." data-imgs="web/proj-malbec.webp,v:web/proj-malbec-p10037222.webp,web/proj-malbec-grain.webp,proj-malbec-motion-packaging.mp4,web/proj-malbec-p1003677.webp,v:web/proj-malbec-contre-etiquette.webp,web/proj-malbec-sans-titre-3.webp,v:web/8f9ea888-2b4b-43cf-8a4b-65d717b0157a.webp,web/Mockup_CARTE2.webp,s:aquarelle:web/proj-malbec-logo.webp,v:x12:web/Mockup_CARTE1.webp,web/cerrado-coffee-experience_52515742777_o.webp,s:tampon:web/proj-malbec-logo2.webp,v:web/proj-malbec-mockup.webp,web/proj-malbec-plan-de-travail-1.webp,s:web/proj-malbec-livret2.webp,c:,v:web/proj-malbec-voilier.webp,y60:web/5d853d55-c22b-46bf-a6e1-a7a876294433.webp,s:z108:x0:y40:web/proj-malbec-p1.webp,web/cerrado-coffee-experience_52515742542_o.webp,anim-siteweb-malbec-axe-3.mp4">
       <div class="proj-image"><picture class="photo-cadree"><source media="(max-aspect-ratio: 3/4)" srcset="web/malbec-portrait.webp" width="640" height="1280"><img src="web/proj-malbec.webp" srcset="web/proj-malbec-w960.webp 960w, web/proj-malbec-w1036.webp 1036w, web/proj-malbec-w1119.webp 1119w, web/proj-malbec-w1209.webp 1209w, web/proj-malbec-w1306.webp 1306w, web/proj-malbec-w1410.webp 1410w, web/proj-malbec-w1523.webp 1523w, web/proj-malbec-w1672.webp 1672w" sizes="(max-width: 600px) and (min-resolution: 2.5dppx) calc(178vh * 0.67), (min-aspect-ratio: 1777/1000) 100vw, 178vh" alt="Malbec — projet de Thomas Bonneau, designer graphique" class="proj-photo" decoding="async" fetchpriority="low"></picture></div>
       <div class="proj-info">
         <div>
@@ -5672,6 +5677,8 @@ function construireMedia(src) {
   if (src && src.indexOf('incline:') === 0) { incline = true; src = src.slice(8); }
   let tampon = false;
   if (src && src.indexOf('tampon:') === 0) { tampon = true; src = src.slice(7); }
+  let aquarelle = false;
+  if (src && src.indexOf('aquarelle:') === 0) { aquarelle = true; src = src.slice(10); }
   let attente = 0;
   const mAttente = src && src.match(/^apres([\d.]+):/);
   if (mAttente) { attente = parseFloat(mAttente[1]); src = src.slice(mAttente[0].length); }
@@ -5752,6 +5759,7 @@ function construireMedia(src) {
     img.alt = altVisuel();
     if (incline) img.classList.add('incline');
     if (tampon) img.classList.add('tampon');
+    if (aquarelle) img.classList.add('aquarelle');
     img.loading = 'lazy';
     img.decoding = 'async';
     poserProportion(img, src);
@@ -5847,8 +5855,71 @@ function addSolo(src) {
   row.className = 'proj-panel-gallery-row solo';
   const m = makeMedia(src);
   if (m.classList && m.classList.contains('tampon')) tamponner(row, m);
+  else if (m.classList && m.classList.contains('aquarelle')) aquareller(row, m);
   else row.appendChild(m);
   gallery.appendChild(row);
+}
+
+/* (04/12, sa demande) « aquarelle: » — Malbec, le logo MALBEC / Coffee sur le
+   rouge : « rappeler le grain de café, la croissance du grain de café et un
+   petit peu aussi l'aquarelle, le mouvement » (d'après sa vidéo : une
+   intention, pas des formes). Chaque lettre GERME depuis son pied — une
+   graine, une flaque de couleur — et la couleur MONTE dans la lettre comme
+   l'eau dans un papier mouillé, en courant le long des fibres, de gauche à
+   droite, MALBEC puis Coffee ; un lavis doux s'étale autour ; le cadre recule
+   pendant la pousse ; puis tout SÈCHE en fondu sur SA photo, exacte, dessous.
+   Calques tirés de sa photo (web/…-aquarelle : l'encre mouillée ; -pousse :
+   16 masques « en chapeau » qui s'additionnent exactement à 1, mode
+   plus-lighter) ; rien que de l'opacité et de la transformation. Une fois
+   par ouverture du volet. Souris seulement (au téléphone, la photo telle
+   quelle). */
+function aquareller(row, img) {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) { row.appendChild(img); return; }
+  const base = (img.dataset.web || img.getAttribute('src') || '').replace(/\.webp$/, '');
+  const el = (tag, cls) => { const e = document.createElement(tag); e.className = cls; return e; };
+  const K = 16;
+  const cadre = el('div', 'tampon-cadre'), voile = el('div', 'tampon-voile'), zone = el('div', 'aquarelle-zone');
+  const masque = 'url("' + base + '-pousse.webp")';
+  const parts = [];
+  for (let k = 0; k < K; k++) {
+    const i = el('img', 'aquarelle-part'); i.alt = ''; i.setAttribute('aria-hidden', 'true'); i.decoding = 'async';
+    i.src = base + '-aquarelle.webp';
+    i.style.webkitMaskImage = i.style.maskImage = masque;
+    i.style.webkitMaskPosition = i.style.maskPosition = '0 ' + (k * 100 / (K - 1)) + '%';
+    zone.appendChild(i); parts.push(i);
+  }
+  voile.append(el('div', 'tampon-fond'), zone);
+  cadre.append(img, voile);
+  row.appendChild(cadre);
+  const m = new Image(); m.src = base + '-pousse.webp';
+  const pret = Promise.all([parts[0], m].map(i => (i.decode ? i.decode() : Promise.resolve()).catch(() => {})));
+  let fait = false;
+  const germer = () => {
+    if (fait) return; fait = true;
+    const f = (d, ms, e) => ({ delay: Math.max(0, d), duration: ms, easing: e, fill: 'both' });
+    /* la pousse : 3,8 s — la graine s'éveille doucement, la tige monte,
+       puis elle s'apaise ; chaque masque s'allume en chevauchant un peu
+       le suivant, pour un front continu */
+    const TG = 3800, prog = u => 0.5 * u + 0.5 * u * u * (3 - 2 * u);
+    const quand = p => { let a = 0, b = 1; for (let n = 0; n < 24; n++) { const c = (a + b) / 2; if (prog(c) < p) a = c; else b = c; } return TG * (a + b) / 2; };
+    const T = []; for (let k = 0; k < K; k++) T.push(quand(k / (K - 1)));
+    for (let k = 0; k < K; k++) {
+      const pas = k < K - 1 ? T[k + 1] - T[k] : T[k] - T[k - 1];
+      const w = Math.max(220, pas * 1.15);
+      parts[k].animate([{ opacity: 0 }, { opacity: 1 }], f(T[k] - w / 2, w, 'linear'));
+    }
+    /* le cadre recule pendant que ça pousse */
+    zone.animate([{ transform: 'scale(1.12)' }, { transform: 'none' }], f(0, 4400, 'cubic-bezier(0.3, 0.1, 0.25, 1)'));
+    /* elle sèche : fondu sur sa photo */
+    voile.animate([{ opacity: 1 }, { opacity: 0 }], f(4500, 1300, 'cubic-bezier(0.45, 0, 0.55, 1)'))
+      .onfinish = () => cadre.classList.add('tamponne');
+  };
+  const obs = new IntersectionObserver(es => es.forEach(en => {
+    if (!en.isIntersecting || fait) return;
+    obs.disconnect();
+    pret.then(() => setTimeout(germer, 260));
+  }), { threshold: 0.6 });
+  obs.observe(cadre);
 }
 
 /* (03/12, sa demande) « tampon: » — Malbec, la 13e photo : le tampon rouge
